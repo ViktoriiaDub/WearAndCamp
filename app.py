@@ -1,11 +1,38 @@
 from flask import Flask
+from models import db
+from sqlalchemy import event
+from sqlalchemy.engine import Engine
+import sqlite3
 
-app = Flask(__name__) # Створення екземпляра веб-додатку
+# Увімкнення перевірки зовнішніх ключів SQLite
+@event.listens_for(Engine, "connect")
+def enable_foreign_keys(connection, connection_record):
+    if isinstance(connection, sqlite3.Connection):
+        cursor = connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
+
+
+# Створення веб-додатку
+app = Flask(__name__)
+
+# Налаштування бази даних
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///wearandcamp.db"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+# Підключення бази даних до Flask
+db.init_app(app)
+
+# Створення всіх таблиць бази даних
+with app.app_context():
+    db.create_all()
+
 
 # Маршрут головної сторінки
 @app.route("/")
 def index():
     return "Wear&Camp запущено"
+
 
 # Запуск локального веб-сервера
 if __name__ == "__main__":
