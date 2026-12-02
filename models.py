@@ -1,4 +1,3 @@
-
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime, timezone
 
@@ -23,8 +22,19 @@ class Category(db.Model):
     __tablename__ = "categories"
 
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), nullable=False, unique=True)
+    name = db.Column(db.String(100), nullable=False)
     description = db.Column(db.Text)
+
+    # Ідентифікатор батьківської категорії
+    parent_id = db.Column(
+    db.Integer,
+    db.ForeignKey("categories.id"),
+    nullable=True
+)
+
+    __table_args__ = (
+        db.UniqueConstraint("name", "parent_id"),
+    )
 
 
 # 3. Таблиця товарів
@@ -36,6 +46,7 @@ class Product(db.Model):
     name = db.Column(db.String(150), nullable=False)
     description = db.Column(db.Text, nullable=False)
     features = db.Column(db.Text)
+    attributes = db.Column(db.JSON, nullable=False, default=dict)
     price = db.Column(db.Numeric(10, 2), nullable=False)
     stock = db.Column(db.Integer, nullable=False, default=0)
     image = db.Column(db.String(255))

@@ -1,0 +1,973 @@
+{
+    "categories": [
+        {
+            "name": "Намети",
+            "description": "Намети для туризму та кемпінгу",
+            "subcategories": [
+                "Туристичні",
+                "Кемпінгові",
+                "Зимові"
+            ]
+        },
+        {
+            "name": "Спальні мішки",
+            "description": "Спальні мішки для різних сезонів",
+            "subcategories": [
+                "Літні",
+                "Демісезонні",
+                "Зимові"
+            ]
+        },
+        {
+            "name": "Рюкзаки",
+            "description": "Рюкзаки для подорожей та походів",
+            "subcategories": [
+                "Міські",
+                "Туристичні",
+                "Експедиційні"
+            ]
+        },
+        {
+            "name": "Кемпінгові меблі",
+            "description": "Складні меблі для природи",
+            "subcategories": [
+                "Крісла та стільці",
+                "Столи",
+                "Складні ліжка"
+            ]
+        },
+        {
+            "name": "Освітлення",
+            "description": "Ліхтарі та кемпінгові лампи",
+            "subcategories": [
+                "Налобні ліхтарі",
+                "Ручні ліхтарі",
+                "Кемпінгові лампи"
+            ]
+        },
+        {
+            "name": "Туристичний посуд",
+            "description": "Посуд для відпочинку на природі",
+            "subcategories": [
+                "Набори посуду",
+                "Термоси та чашки",
+                "Чайники"
+            ]
+        },
+        {
+            "name": "Туристичний одяг",
+            "description": "Одяг для походів та активного відпочинку",
+            "subcategories": [
+                "Куртки",
+                "Флісовий одяг",
+                "Штани",
+                "Термобілизна"
+            ]
+        },
+        {
+            "name": "Туристичне взуття",
+            "description": "Взуття для походів та активного відпочинку",
+            "subcategories": [
+                "Трекінгові кросівки",
+                "Черевики",
+                "Трекінгові сандалі"
+            ]
+        }
+    ],
+    "products": [
+        {
+            "category": "Намети",
+            "name": "Alpine Light 2",
+            "description": "Легкий намет для гірських походів.",
+            "features": "двомісний легкий компактний водостійкий гірський",
+            "price": 3499,
+            "stock": 12,
+            "image": "images/products/alpine_light_2.webp",
+            "subcategory": "Туристичні",
+            "attributes": {
+                "capacity": 2,
+                "season": "Літо",
+                "waterproof": 3000
+            }
+        },
+        {
+            "category": "Намети",
+            "name": "Alpine Pro 2",
+            "description": "Намет для тривалих походів.",
+            "features": "двомісний легкий водостійкий вітростійкий гірський",
+            "price": 4599,
+            "stock": 8,
+            "image": "images/products/alpine_pro_2.webp",
+            "subcategory": "Туристичні",
+            "attributes": {
+                "capacity": 2,
+                "season": "Демісезон",
+                "waterproof": 5000
+            }
+        },
+        {
+            "category": "Намети",
+            "name": "Family Camp 4",
+            "description": "Просторий сімейний намет.",
+            "features": "чотиримісний просторий сімейний кемпінговий",
+            "price": 6499,
+            "stock": 6,
+            "image": "images/products/family_camp_4.webp",
+            "subcategory": "Кемпінгові",
+            "attributes": {
+                "capacity": 4,
+                "season": "Літо",
+                "waterproof": 2000
+            }
+        },
+        {
+            "category": "Намети",
+            "name": "Family Comfort 6",
+            "description": "Великий намет для відпочинку.",
+            "features": "шестимісний просторий сімейний кемпінговий",
+            "price": 8999,
+            "stock": 4,
+            "image": "images/products/family_comfort_6.webp",
+            "subcategory": "Кемпінгові",
+            "attributes": {
+                "capacity": 6,
+                "season": "Літо",
+                "waterproof": 3000
+            }
+        },
+        {
+            "category": "Намети",
+            "name": "Solo Trek 1",
+            "description": "Намет для одного туриста.",
+            "features": "одномісний легкий компактний гірський",
+            "price": 2799,
+            "stock": 15,
+            "image": "images/products/solo_trek_1.webp",
+            "subcategory": "Туристичні",
+            "attributes": {
+                "capacity": 1,
+                "season": "Літо",
+                "waterproof": 2000
+            }
+        },
+        {
+            "category": "Намети",
+            "name": "Winter Summit 3",
+            "description": "Намет для зимових походів.",
+            "features": "тримісний зимовий вітростійкий гірський",
+            "price": 7299,
+            "stock": 5,
+            "image": "images/products/winter_summit_3.webp",
+            "subcategory": "Зимові",
+            "attributes": {
+                "capacity": 3,
+                "season": "Зима",
+                "waterproof": 5000
+            }
+        },
+        {
+            "category": "Намети",
+            "name": "Forest Trek 3",
+            "description": "Універсальний намет для лісових походів.",
+            "features": "тримісний демісезонний водостійкий",
+            "price": 3999,
+            "stock": 10,
+            "image": "images/products/forest_trek_3.webp",
+            "subcategory": "Туристичні",
+            "attributes": {
+                "capacity": 3,
+                "season": "Демісезон",
+                "waterproof": 4000
+            }
+        },
+        {
+            "category": "Намети",
+            "name": "Easy Camp 2",
+            "description": "Намет для відпочинку на вихідних.",
+            "features": "двомісний літній кемпінговий компактний",
+            "price": 2499,
+            "stock": 18,
+            "image": "images/products/easy_camp_2.webp",
+            "subcategory": "Кемпінгові",
+            "attributes": {
+                "capacity": 2,
+                "season": "Літо",
+                "waterproof": 2000
+            }
+        },
+        {
+            "category": "Спальні мішки",
+            "name": "Summer Sleep",
+            "description": "Мішок для літніх подорожей.",
+            "features": "літній легкий компактний комфорт +15°C",
+            "price": 1199,
+            "stock": 20,
+            "image": "images/products/summer_sleep.webp",
+            "subcategory": "Літні",
+            "attributes": {
+                "season": "Літо",
+                "comfort_temperature": 15
+            }
+        },
+        {
+            "category": "Спальні мішки",
+            "name": "Trek Comfort",
+            "description": "Універсальний похідний мішок.",
+            "features": "демісезонний легкий компактний комфорт +5°C",
+            "price": 1899,
+            "stock": 14,
+            "image": "images/products/trek_comfort.webp",
+            "subcategory": "Демісезонні",
+            "attributes": {
+                "season": "Демісезон",
+                "comfort_temperature": 5
+            }
+        },
+        {
+            "category": "Спальні мішки",
+            "name": "Winter Warm",
+            "description": "Теплий мішок для зимового туризму.",
+            "features": "зимовий утеплений комфорт -10°C",
+            "price": 3299,
+            "stock": 9,
+            "image": "images/products/winter_warm.webp",
+            "subcategory": "Зимові",
+            "attributes": {
+                "season": "Зима",
+                "comfort_temperature": -10
+            }
+        },
+        {
+            "category": "Спальні мішки",
+            "name": "Arctic Pro",
+            "description": "Мішок для холодних умов.",
+            "features": "зимовий утеплений комфорт -20°C",
+            "price": 4799,
+            "stock": 5,
+            "image": "images/products/arctic_pro.webp",
+            "subcategory": "Зимові",
+            "attributes": {
+                "season": "Зима",
+                "comfort_temperature": -20
+            }
+        },
+        {
+            "category": "Спальні мішки",
+            "name": "Camp Relax",
+            "description": "Просторий мішок для кемпінгу.",
+            "features": "літній просторий кемпінговий комфорт +10°C",
+            "price": 1499,
+            "stock": 16,
+            "image": "images/products/camp_relax.webp",
+            "subcategory": "Літні",
+            "attributes": {
+                "season": "Літо",
+                "comfort_temperature": 10
+            }
+        },
+        {
+            "category": "Спальні мішки",
+            "name": "Ultra Trek",
+            "description": "Компактний мішок для походів.",
+            "features": "демісезонний легкий компактний гірський",
+            "price": 2499,
+            "stock": 11,
+            "image": "images/products/ultra_trek.webp",
+            "subcategory": "Демісезонні",
+            "attributes": {
+                "season": "Демісезон",
+                "comfort_temperature": 5
+            }
+        },
+        {
+            "category": "Спальні мішки",
+            "name": "Forest Sleep",
+            "description": "Мішок для весняних подорожей.",
+            "features": "демісезонний утеплений компактний комфорт +3°C",
+            "price": 2199,
+            "stock": 10,
+            "image": "images/products/forest_sleep.webp",
+            "subcategory": "Демісезонні",
+            "attributes": {
+                "season": "Демісезон",
+                "comfort_temperature": 3
+            }
+        },
+        {
+            "category": "Рюкзаки",
+            "name": "City Travel 20",
+            "description": "Рюкзак для коротких подорожей.",
+            "features": "20 літрів міський легкий компактний",
+            "price": 999,
+            "stock": 20,
+            "image": "images/products/city_travel_20.webp",
+            "subcategory": "Міські",
+            "attributes": {
+                "volume": 20,
+                "waterproof": false
+            }
+        },
+        {
+            "category": "Рюкзаки",
+            "name": "Mountain Trek 35",
+            "description": "Рюкзак для одноденних походів.",
+            "features": "35 літрів гірський легкий водостійкий",
+            "price": 2199,
+            "stock": 12,
+            "image": "images/products/mountain_trek_35.webp",
+            "subcategory": "Туристичні",
+            "attributes": {
+                "volume": 35,
+                "waterproof": true
+            }
+        },
+        {
+            "category": "Рюкзаки",
+            "name": "Mountain Trek 50",
+            "description": "Рюкзак для багатоденних походів.",
+            "features": "50 літрів гірський водостійкий анатомічний",
+            "price": 3299,
+            "stock": 10,
+            "image": "images/products/mountain_trek_50.webp",
+            "subcategory": "Туристичні",
+            "attributes": {
+                "volume": 50,
+                "waterproof": true
+            }
+        },
+        {
+            "category": "Рюкзаки",
+            "name": "Expedition 70",
+            "description": "Місткий експедиційний рюкзак.",
+            "features": "70 літрів гірський місткий анатомічний",
+            "price": 4599,
+            "stock": 6,
+            "image": "images/products/expedition_70.webp",
+            "subcategory": "Експедиційні",
+            "attributes": {
+                "volume": 70,
+                "waterproof": false
+            }
+        },
+        {
+            "category": "Рюкзаки",
+            "name": "Weekend 30",
+            "description": "Рюкзак для відпочинку.",
+            "features": "30 літрів легкий компактний кемпінговий",
+            "price": 1599,
+            "stock": 18,
+            "image": "images/products/weekend_30.webp",
+            "subcategory": "Туристичні",
+            "attributes": {
+                "volume": 30,
+                "waterproof": false
+            }
+        },
+        {
+            "category": "Рюкзаки",
+            "name": "Ultra Light 25",
+            "description": "Полегшений туристичний рюкзак.",
+            "features": "25 літрів легкий компактний гірський",
+            "price": 1899,
+            "stock": 13,
+            "image": "images/products/ultra_light_25.webp",
+            "subcategory": "Туристичні",
+            "attributes": {
+                "volume": 25,
+                "waterproof": false
+            }
+        },
+        {
+            "category": "Рюкзаки",
+            "name": "Forest Pack 40",
+            "description": "Рюкзак для лісових маршрутів.",
+            "features": "40 літрів водостійкий анатомічний туристичний",
+            "price": 2699,
+            "stock": 11,
+            "image": "images/products/forest_pack_40.webp",
+            "subcategory": "Туристичні",
+            "attributes": {
+                "volume": 40,
+                "waterproof": true
+            }
+        },
+        {
+            "category": "Рюкзаки",
+            "name": "City Explorer 18",
+            "description": "Малий рюкзак для прогулянок.",
+            "features": "18 літрів міський легкий компактний",
+            "price": 899,
+            "stock": 19,
+            "image": "images/products/city_explorer_18.webp",
+            "subcategory": "Міські",
+            "attributes": {
+                "volume": 18,
+                "waterproof": false
+            }
+        },
+        {
+            "category": "Кемпінгові меблі",
+            "name": "Camp Chair Basic",
+            "description": "Складне крісло для відпочинку.",
+            "features": "складний компактний кемпінговий",
+            "price": 799,
+            "stock": 20,
+            "image": "images/products/camp_chair_basic.webp",
+            "subcategory": "Крісла та стільці",
+            "attributes": {
+                "material": "Сталь",
+                "max_load": 100
+            }
+        },
+        {
+            "category": "Кемпінгові меблі",
+            "name": "Camp Chair Comfort",
+            "description": "Крісло з підлокітниками.",
+            "features": "складний комфортний кемпінговий підлокітники",
+            "price": 1499,
+            "stock": 12,
+            "image": "images/products/camp_chair_comfort.webp",
+            "subcategory": "Крісла та стільці",
+            "attributes": {
+                "material": "Сталь",
+                "max_load": 120
+            }
+        },
+        {
+            "category": "Кемпінгові меблі",
+            "name": "Family Table",
+            "description": "Стіл для сімейного кемпінгу.",
+            "features": "складний сімейний просторий кемпінговий",
+            "price": 2499,
+            "stock": 8,
+            "image": "images/products/family_table.webp",
+            "subcategory": "Столи",
+            "attributes": {
+                "material": "Алюміній",
+                "max_load": 50
+            }
+        },
+        {
+            "category": "Кемпінгові меблі",
+            "name": "Mini Table",
+            "description": "Компактний туристичний стіл.",
+            "features": "складний легкий компактний кемпінговий",
+            "price": 999,
+            "stock": 14,
+            "image": "images/products/mini_table.webp",
+            "subcategory": "Столи",
+            "attributes": {
+                "material": "Алюміній",
+                "max_load": 25
+            }
+        },
+        {
+            "category": "Кемпінгові меблі",
+            "name": "Camp Bed",
+            "description": "Складне кемпінгове ліжко.",
+            "features": "складний комфортний просторий кемпінговий",
+            "price": 2899,
+            "stock": 7,
+            "image": "images/products/camp_bed.webp",
+            "subcategory": "Складні ліжка",
+            "attributes": {
+                "material": "Сталь",
+                "max_load": 120
+            }
+        },
+        {
+            "category": "Кемпінгові меблі",
+            "name": "Travel Stool",
+            "description": "Легкий туристичний стілець.",
+            "features": "складний легкий компактний туристичний",
+            "price": 499,
+            "stock": 25,
+            "image": "images/products/travel_stool.webp",
+            "subcategory": "Крісла та стільці",
+            "attributes": {
+                "material": "Алюміній",
+                "max_load": 90
+            }
+        },
+        {
+            "category": "Освітлення",
+            "name": "Headlight Trek",
+            "description": "Налобний ліхтар для походів.",
+            "features": "налобний легкий водостійкий 300 люмен",
+            "price": 699,
+            "stock": 20,
+            "image": "images/products/headlight_trek.webp",
+            "subcategory": "Налобні ліхтарі",
+            "attributes": {
+                "brightness": 300,
+                "power": "Батарейки"
+            }
+        },
+        {
+            "category": "Освітлення",
+            "name": "Headlight Pro",
+            "description": "Потужний налобний ліхтар.",
+            "features": "налобний водостійкий акумуляторний 600 люмен",
+            "price": 1299,
+            "stock": 15,
+            "image": "images/products/headlight_pro.webp",
+            "subcategory": "Налобні ліхтарі",
+            "attributes": {
+                "brightness": 600,
+                "power": "Акумулятор"
+            }
+        },
+        {
+            "category": "Освітлення",
+            "name": "Camp Lantern",
+            "description": "Лампа для кемпінгу.",
+            "features": "кемпінговий акумуляторний 400 люмен",
+            "price": 899,
+            "stock": 18,
+            "image": "images/products/camp_lantern.webp",
+            "subcategory": "Кемпінгові лампи",
+            "attributes": {
+                "brightness": 400,
+                "power": "Акумулятор"
+            }
+        },
+        {
+            "category": "Освітлення",
+            "name": "Family Lantern",
+            "description": "Лампа для сімейного відпочинку.",
+            "features": "кемпінговий сімейний акумуляторний 800 люмен",
+            "price": 1499,
+            "stock": 10,
+            "image": "images/products/family_lantern.webp",
+            "subcategory": "Кемпінгові лампи",
+            "attributes": {
+                "brightness": 800,
+                "power": "Акумулятор"
+            }
+        },
+        {
+            "category": "Освітлення",
+            "name": "Pocket Light",
+            "description": "Кишеньковий ліхтар.",
+            "features": "ручний легкий компактний 150 люмен",
+            "price": 399,
+            "stock": 30,
+            "image": "images/products/pocket_light.webp",
+            "subcategory": "Ручні ліхтарі",
+            "attributes": {
+                "brightness": 150,
+                "power": "Батарейки"
+            }
+        },
+        {
+            "category": "Освітлення",
+            "name": "Solar Camp Light",
+            "description": "Лампа із сонячною зарядкою.",
+            "features": "кемпінговий акумуляторний сонячний 300 люмен",
+            "price": 1199,
+            "stock": 12,
+            "image": "images/products/solar_camp_light.webp",
+            "subcategory": "Кемпінгові лампи",
+            "attributes": {
+                "brightness": 300,
+                "power": "Сонячна зарядка"
+            }
+        },
+        {
+            "category": "Туристичний посуд",
+            "name": "Trek Cook Solo",
+            "description": "Набір посуду для одного туриста.",
+            "features": "одномісний легкий компактний алюмінієвий",
+            "price": 899,
+            "stock": 15,
+            "image": "images/products/trek_cook_solo.webp",
+            "subcategory": "Набори посуду",
+            "attributes": {
+                "material": "Алюміній",
+                "volume": 1
+            }
+        },
+        {
+            "category": "Туристичний посуд",
+            "name": "Trek Cook Duo",
+            "description": "Набір посуду для двох туристів.",
+            "features": "двомісний легкий компактний алюмінієвий",
+            "price": 1399,
+            "stock": 12,
+            "image": "images/products/trek_cook_duo.webp",
+            "subcategory": "Набори посуду",
+            "attributes": {
+                "material": "Алюміній",
+                "volume": 1.5
+            }
+        },
+        {
+            "category": "Туристичний посуд",
+            "name": "Family Cook Set",
+            "description": "Сімейний набір посуду.",
+            "features": "сімейний кемпінговий сталевий місткий",
+            "price": 2499,
+            "stock": 8,
+            "image": "images/products/family_cook_set.webp",
+            "subcategory": "Набори посуду",
+            "attributes": {
+                "material": "Сталь",
+                "volume": 3
+            }
+        },
+        {
+            "category": "Туристичний посуд",
+            "name": "Titanium Mug",
+            "description": "Легка туристична чашка.",
+            "features": "титановий легкий компактний гірський",
+            "price": 799,
+            "stock": 20,
+            "image": "images/products/titanium_mug.webp",
+            "subcategory": "Термоси та чашки",
+            "attributes": {
+                "material": "Титан",
+                "volume": 0.35
+            }
+        },
+        {
+            "category": "Туристичний посуд",
+            "name": "Travel Thermos",
+            "description": "Термос для напоїв.",
+            "features": "сталевий утеплений туристичний 750 мл",
+            "price": 999,
+            "stock": 18,
+            "image": "images/products/travel_thermos.webp",
+            "subcategory": "Термоси та чашки",
+            "attributes": {
+                "material": "Сталь",
+                "volume": 0.75
+            }
+        },
+        {
+            "category": "Туристичний посуд",
+            "name": "Camp Kettle",
+            "description": "Чайник для кемпінгу.",
+            "features": "алюмінієвий легкий кемпінговий 1 літр",
+            "price": 699,
+            "stock": 16,
+            "image": "images/products/camp_kettle.webp",
+            "subcategory": "Чайники",
+            "attributes": {
+                "material": "Алюміній",
+                "volume": 1
+            }
+        },
+        {
+            "category": "Туристичний посуд",
+            "name": "Trek Bottle",
+            "description": "Пляшка для води.",
+            "features": "сталевий легкий туристичний 500 мл",
+            "price": 549,
+            "stock": 24,
+            "image": "images/products/trek_bottle.webp",
+            "subcategory": "Термоси та чашки",
+            "attributes": {
+                "material": "Сталь",
+                "volume": 0.5
+            }
+        },
+        {
+            "category": "Туристичний одяг",
+            "name": "Rain Trek",
+            "description": "Куртка для дощової погоди.",
+            "features": "куртка водостійкий легкий вітростійкий демісезонний",
+            "price": 2499,
+            "stock": 14,
+            "image": "images/products/rain_trek.webp",
+            "subcategory": "Куртки",
+            "attributes": {
+                "season": "Демісезон",
+                "waterproof": true,
+                "sizes": [
+                    "S",
+                    "M",
+                    "L",
+                    "XL"
+                ]
+            }
+        },
+        {
+            "category": "Туристичний одяг",
+            "name": "Mountain Shell",
+            "description": "Куртка для гірських маршрутів.",
+            "features": "куртка водостійкий вітростійкий гірський",
+            "price": 3999,
+            "stock": 9,
+            "image": "images/products/mountain_shell.webp",
+            "subcategory": "Куртки",
+            "attributes": {
+                "season": "Демісезон",
+                "waterproof": true,
+                "sizes": [
+                    "S",
+                    "M",
+                    "L",
+                    "XL"
+                ]
+            }
+        },
+        {
+            "category": "Туристичний одяг",
+            "name": "Forest Fleece",
+            "description": "Флісова кофта для прохолодних днів.",
+            "features": "фліс утеплений легкий демісезонний",
+            "price": 1399,
+            "stock": 18,
+            "image": "images/products/forest_fleece.webp",
+            "subcategory": "Флісовий одяг",
+            "attributes": {
+                "season": "Демісезон",
+                "waterproof": false,
+                "sizes": [
+                    "S",
+                    "M",
+                    "L",
+                    "XL"
+                ]
+            }
+        },
+        {
+            "category": "Туристичний одяг",
+            "name": "Winter Fleece",
+            "description": "Тепла флісова кофта.",
+            "features": "фліс утеплений зимовий гірський",
+            "price": 1899,
+            "stock": 12,
+            "image": "images/products/winter_fleece.webp",
+            "subcategory": "Флісовий одяг",
+            "attributes": {
+                "season": "Зима",
+                "waterproof": false,
+                "sizes": [
+                    "S",
+                    "M",
+                    "L",
+                    "XL"
+                ]
+            }
+        },
+        {
+            "category": "Туристичний одяг",
+            "name": "Trek Pants",
+            "description": "Штани для активних походів.",
+            "features": "штани легкий еластичний демісезонний",
+            "price": 1799,
+            "stock": 15,
+            "image": "images/products/trek_pants.webp",
+            "subcategory": "Штани",
+            "attributes": {
+                "season": "Демісезон",
+                "waterproof": false,
+                "sizes": [
+                    "S",
+                    "M",
+                    "L",
+                    "XL"
+                ]
+            }
+        },
+        {
+            "category": "Туристичний одяг",
+            "name": "Summer Trail Pants",
+            "description": "Штани для літніх маршрутів.",
+            "features": "штани легкий літній швидковисихаючий",
+            "price": 1499,
+            "stock": 17,
+            "image": "images/products/summer_trail_pants.webp",
+            "subcategory": "Штани",
+            "attributes": {
+                "season": "Літо",
+                "waterproof": false,
+                "sizes": [
+                    "S",
+                    "M",
+                    "L",
+                    "XL"
+                ]
+            }
+        },
+        {
+            "category": "Туристичний одяг",
+            "name": "Thermo Base",
+            "description": "Комплект термобілизни для прохолодної погоди.",
+            "features": "термобілизна утеплений демісезонний",
+            "price": 1299,
+            "stock": 20,
+            "image": "images/products/thermo_base.webp",
+            "subcategory": "Термобілизна",
+            "attributes": {
+                "season": "Демісезон",
+                "waterproof": false,
+                "sizes": [
+                    "S",
+                    "M",
+                    "L",
+                    "XL"
+                ]
+            }
+        },
+        {
+            "category": "Туристичний одяг",
+            "name": "Thermo Winter",
+            "description": "Комплект термобілизни для зими.",
+            "features": "термобілизна утеплений зимовий",
+            "price": 1899,
+            "stock": 13,
+            "image": "images/products/thermo_winter.webp",
+            "subcategory": "Термобілизна",
+            "attributes": {
+                "season": "Зима",
+                "waterproof": false,
+                "sizes": [
+                    "S",
+                    "M",
+                    "L",
+                    "XL"
+                ]
+            }
+        },
+        {
+            "category": "Туристичне взуття",
+            "name": "Trail Air",
+            "description": "Легкі трекінгові кросівки",
+            "features": "літній легкий туристичний",
+            "price": 2199,
+            "stock": 12,
+            "image": "images/products/trail_air.webp",
+            "subcategory": "Трекінгові кросівки",
+            "attributes": {
+                "season": "Літо",
+                "waterproof": false,
+                "sizes": [
+                    36,
+                    37,
+                    38,
+                    39,
+                    40,
+                    41,
+                    42
+                ]
+            }
+        },
+        {
+            "category": "Туристичне взуття",
+            "name": "Trail Shield",
+            "description": "Водостійкі трекінгові кросівки",
+            "features": "водостійкий демісезонний туристичний",
+            "price": 3299,
+            "stock": 10,
+            "image": "images/products/trail_shield.webp",
+            "subcategory": "Трекінгові кросівки",
+            "attributes": {
+                "season": "Демісезон",
+                "waterproof": true,
+                "sizes": [
+                    36,
+                    37,
+                    38,
+                    39,
+                    40,
+                    41,
+                    42
+                ]
+            }
+        },
+        {
+            "category": "Туристичне взуття",
+            "name": "Forest Boot",
+            "description": "Демісезонні похідні черевики",
+            "features": "водостійкий демісезонний гірський",
+            "price": 3999,
+            "stock": 8,
+            "image": "images/products/forest_boot.webp",
+            "subcategory": "Черевики",
+            "attributes": {
+                "season": "Демісезон",
+                "waterproof": true,
+                "sizes": [
+                    36,
+                    37,
+                    38,
+                    39,
+                    40,
+                    41,
+                    42
+                ]
+            }
+        },
+        {
+            "category": "Туристичне взуття",
+            "name": "Snow Trek",
+            "description": "Зимові туристичні черевики",
+            "features": "зимовий утеплений водостійкий",
+            "price": 4899,
+            "stock": 7,
+            "image": "images/products/snow_trek.webp",
+            "subcategory": "Черевики",
+            "attributes": {
+                "season": "Зима",
+                "waterproof": true,
+                "sizes": [
+                    36,
+                    37,
+                    38,
+                    39,
+                    40,
+                    41,
+                    42
+                ]
+            }
+        },
+        {
+            "category": "Туристичне взуття",
+            "name": "River Sandal",
+            "description": "Туристичні трекінгові сандалі",
+            "features": "літній легкий швидковисихаючий",
+            "price": 1499,
+            "stock": 15,
+            "image": "images/products/river_sandal.webp",
+            "subcategory": "Трекінгові сандалі",
+            "attributes": {
+                "season": "Літо",
+                "waterproof": false,
+                "sizes": [
+                    36,
+                    37,
+                    38,
+                    39,
+                    40,
+                    41,
+                    42
+                ]
+            }
+        },
+        {
+            "category": "Туристичне взуття",
+            "name": "Summit Boot",
+            "description": "Легкі черевики для гірських походів",
+            "features": "легкий гірський демісезонний",
+            "price": 3599,
+            "stock": 9,
+            "image": "images/products/summit_boot.webp",
+            "subcategory": "Черевики",
+            "attributes": {
+                "season": "Демісезон",
+                "waterproof": false,
+                "sizes": [
+                    36,
+                    37,
+                    38,
+                    39,
+                    40,
+                    41,
+                    42
+                ]
+            }
+        }
+    ]
+}
