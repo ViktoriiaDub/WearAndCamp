@@ -1,0 +1,172 @@
+
+{% extends "base.html" %}
+
+{% block title %}Wear & Camp{% endblock %}
+
+{% block content %}
+
+<!-- Повноекранний банер-слайдер -->
+<section id="heroCarousel"
+         class="carousel slide carousel-fade hero-carousel"
+         data-bs-ride="carousel"
+         data-bs-interval="7000">
+
+    <!-- Індикатори слайдів -->
+    <div class="carousel-indicators">
+        {% for i in range(4) %}
+        <button type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide-to="{{ i }}"
+                class="{{ 'active' if i == 0 else '' }}"
+                aria-label="Слайд {{ i + 1 }}">
+        </button>
+        {% endfor %}
+    </div>
+
+    <!-- Фотографії та написи -->
+    <div class="carousel-inner">
+
+        {% set slides = [
+        ('banner_1.jpg', 'Ближче до природи'),
+        ('banner_2.jpg', ''),
+         ('banner_3.jpg', 'Відкривай нові горизонти'),
+         ('banner_4.jpg', 'За межами звичного')
+        ] %}
+
+        {% for image, slogan in slides %}
+
+        <div class="carousel-item {{ 'active' if loop.first else '' }}">
+
+            <img src="{{ url_for('static', filename='images/banners/' + image) }}"
+                 class="hero-image"
+                 alt="{{ slogan }}">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <h1>WEAR &amp; CAMP</h1>
+
+                {% if slogan %}
+                    <p>{{ slogan }}</p>
+                {% endif %}
+
+                <a href="#categories" class="hero-button">
+                    Досліджувати каталог
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Стрілки перемикання -->
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Попередній</span>
+    </button>
+
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Наступний</span>
+    </button>
+
+    <!-- Кнопка призупинення слайдера -->
+    <button type="button"
+            id="carousel-toggle"
+            class="carousel-toggle"
+            aria-label="Призупинити слайдер">
+        <i class="bi bi-pause-fill"></i>
+    </button>
+
+</section>
+
+
+<!-- Блок категорій -->
+<section class="categories-section" id="categories">
+
+    <h2>Спорядження для тебе</h2>
+
+    {% set categories = [
+        ('Намети', 'tent', 'tents'),
+        ('Спальники', 'sleeping-bag.svg', 'sleeping-bags'),
+        ('Рюкзаки', 'backpack', 'backpacks'),
+        ('Меблі', 'camping-chair.svg', 'furniture'),
+        ('Освітлення', 'flashlight', 'lighting'),
+        ('Посуд', 'cooking-pot', 'cookware'),
+        ('Одяг', 'shirt', 'clothing'),
+        ('Взуття', 'footprints', 'footwear')
+    ] %}
+
+    <div class="category-grid">
+
+        {% for name, icon, anchor in categories %}
+
+        <a href="#{{ anchor }}" class="category-link">
+
+            <!-- Власні SVG-іконки -->
+            {% if icon.endswith('.svg') %}
+
+                <img src="{{ url_for('static', filename='icons/' + icon) }}"
+                     class="category-icon"
+                     alt="">
+
+            <!-- Іконки з бібліотеки Lucide -->
+            {% else %}
+
+                <i data-lucide="{{ icon }}"></i>
+
+            {% endif %}
+
+            <span>{{ name }}</span>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Майбутній каталог товарів -->
+<section class="catalog-section" id="catalog">
+
+    {% for name, icon, anchor in categories %}
+
+    <section class="product-section" id="{{ anchor }}">
+
+        <h2>{{ name }}</h2>
+
+        <!-- Тут відображатимуться товари з бази даних -->
+
+    </section>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- Інформація про магазин -->
+<section class="about-section" id="about">
+
+    <h2>Про Wear &amp; Camp</h2>
+
+    <p>
+        Wear &amp; Camp — магазин туристичного спорядження,
+        одягу та аксесуарів для активного відпочинку.
+        Усе необхідне для твоєї наступної подорожі.
+    </p>
+
+</section>
+
+{% endblock %}

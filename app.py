@@ -1,8 +1,10 @@
-from flask import Flask
+
+from flask import Flask, render_template
 from models import db
 from sqlalchemy import event
 from sqlalchemy.engine import Engine
 import sqlite3
+
 
 # Увімкнення перевірки зовнішніх ключів SQLite
 @event.listens_for(Engine, "connect")
@@ -31,7 +33,7 @@ with app.app_context():
 # Маршрут головної сторінки
 @app.route("/")
 def index():
-    return "Wear&Camp запущено"
+    return render_template("index.html")
 
 
 # Запуск локального веб-сервера
