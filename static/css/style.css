@@ -616,3 +616,792 @@ button {
         max-width: 38px;
     }
 }
+
+/* =========================================
+   14. ОФОРМЛЕННЯ КАТАЛОГУ
+   ========================================= */
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--earth-brown);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* Підкатегорії */
+
+.subcategory-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.subcategory-item {
+    padding: 8px 18px;
+    border: 1px solid var(--earth-brown);
+    border-radius: 30px;
+    color: var(--earth-brown);
+    font-size: 13px;
+}
+
+
+/* Сітка товарів */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+
+/* Картка товару */
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--warm-cream);
+    overflow: hidden;
+
+    transition: box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(25, 39, 21, 0.1);
+}
+
+
+/* Область фотографії */
+
+.product-image-wrapper {
+    aspect-ratio: 1 / 1;
+    background-color: #E5DCC8;
+    overflow: hidden;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.06);
+}
+
+
+/* Тимчасова заглушка фотографії */
+
+.product-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--earth-brown);
+    opacity: 0.5;
+}
+
+.product-placeholder svg {
+    width: 45px;
+    height: 45px;
+    stroke-width: 1.2;
+}
+
+.product-placeholder span {
+    font-size: 12px;
+}
+
+
+/* Інформація про товар */
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.product-category {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--earth-brown);
+    margin-bottom: 10px;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.product-features {
+    font-size: 12px;
+    color: var(--earth-brown);
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.product-description {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--earth-brown);
+    margin-bottom: 15px;
+}
+
+
+/* Наявність товару */
+
+.stock-status {
+    font-size: 12px;
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+.in-stock {
+    color: #42683A;
+}
+
+.out-of-stock {
+    color: #9A493B;
+}
+
+
+/* Ціна та кошик */
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid rgba(76, 57, 38, 0.15);
+    padding-top: 15px;
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.add-to-cart {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid var(--deep-forest);
+    background-color: transparent;
+    color: var(--deep-forest);
+    font-size: 19px;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.add-to-cart:not(:disabled):hover {
+    background-color: var(--deep-forest);
+    color: var(--cotton-white);
+}
+
+
+/* Кнопка перегляду категорії */
+
+.section-bottom {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.view-all-button {
+    padding: 13px 35px;
+    border: 1px solid var(--deep-forest);
+    background-color: transparent;
+    color: var(--deep-forest);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.view-all-button:not(:disabled):hover {
+    background-color: var(--deep-forest);
+    color: var(--cotton-white);
+}
+
+
+/* Адаптивність карток товарів */
+
+@media (max-width: 1100px) {
+
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .product-info {
+        padding: 13px;
+    }
+
+    .product-info h3 {
+        font-size: 15px;
+    }
+
+    .product-price {
+        font-size: 15px;
+    }
+
+    .add-to-cart {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   СТОРІНКА ОКРЕМОГО ТОВАРУ
+   ========================================= */
+
+.product-detail-section {
+    padding: 130px 7% 70px;
+    background-color: var(--cotton-white);
+    min-height: 100vh;
+    color: var(--deep-forest);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--earth-brown);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.product-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.product-detail-image {
+    aspect-ratio: 1 / 1;
+    background-color: #E5DCC8;
+    overflow: hidden;
+}
+
+.product-detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-detail-info h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.detail-price {
+    font-size: 30px;
+    font-weight: 600;
+    margin: 20px 0;
+}
+
+.detail-description {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.detail-cart-button {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--deep-forest);
+    color: var(--cotton-white);
+    border: none;
+    transition: opacity 0.3s;
+}
+
+.detail-cart-button:not(:disabled):hover {
+    opacity: 0.85;
+}
+
+.detail-attributes {
+    margin-top: 35px;
+}
+
+.detail-attributes h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.attribute-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(76, 57, 38, 0.2);
+    font-size: 14px;
+}
+
+.attribute-row strong {
+    text-align: right;
+}
+
+.product-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-title-link:hover {
+    color: var(--earth-brown);
+}
+
+.product-image-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* Адаптивність сторінки товару */
+
+@media (max-width: 768px) {
+
+    .product-detail-section {
+        padding: 100px 5% 40px;
+    }
+
+    .product-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .product-detail-info h1 {
+        font-size: 26px;
+    }
+
+    .detail-price {
+        font-size: 24px;
+    }
+}
+/* Інтерактивність картки товару */
+
+.product-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.product-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-title-link:hover {
+    color: inherit;
+}
+
+/* Незалежна кнопка кошика */
+.add-to-cart {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================
+   ПОВНИЙ КАТАЛОГ ТОВАРІВ
+   ========================================= */
+
+.full-catalog {
+    padding: 130px 5% 70px;
+    min-height: 100vh;
+    background: var(--cotton-white);
+    color: var(--deep-forest);
+}
+
+.catalog-title {
+    font-size: 36px;
+    margin-bottom: 35px;
+}
+
+.catalog-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 35px;
+    align-items: start;
+}
+
+.catalog-filters {
+    padding: 25px;
+    background: var(--warm-cream);
+}
+
+.catalog-filters h2 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.catalog-filters form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.catalog-filters label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.catalog-filters input:not([type="checkbox"]),
+.catalog-filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    font-size: 13px;
+    color: var(--deep-forest);
+    background: var(--cotton-white);
+    border: 1px solid rgba(76, 57, 38, 0.25);
+}
+
+.price-filter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.stock-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.stock-checkbox input {
+    accent-color: var(--deep-forest);
+}
+
+.filter-button {
+    margin-top: 15px;
+    padding: 12px;
+    background: var(--deep-forest);
+    color: var(--cotton-white);
+    border: none;
+}
+
+.reset-filters {
+    text-align: center;
+    font-size: 13px;
+    color: var(--earth-brown);
+}
+
+.catalog-count {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.catalog-results .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.empty-catalog {
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.empty-catalog svg {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 1100px) {
+
+    .catalog-results .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    .full-catalog {
+        padding: 100px 5% 40px;
+    }
+
+    .catalog-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-title {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .catalog-results .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.view-all-button,
+.subcategory-item {
+    display: inline-block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.subcategory-item:hover {
+    background-color: var(--deep-forest);
+    color: var(--cotton-white);
+}
+
+/* =========================================
+   РЕЄСТРАЦІЯ ТА АВТОРИЗАЦІЯ
+   ========================================= */
+
+.auth-section {
+    min-height: 100vh;
+    padding: 140px 20px 70px;
+    background: var(--cotton-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--deep-forest);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    background: var(--warm-cream);
+    box-shadow: 0 8px 30px rgba(25, 39, 21, 0.08);
+}
+
+.auth-card h1 {
+    font-size: 27px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.auth-subtitle {
+    font-size: 14px;
+    text-align: center;
+    color: var(--earth-brown);
+    margin-bottom: 30px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-form label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.auth-form input:not([type="hidden"]) {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid rgba(76, 57, 38, 0.3);
+    background: var(--cotton-white);
+    color: var(--deep-forest);
+    outline: none;
+}
+
+.auth-form input:focus {
+    border-color: var(--deep-forest);
+}
+
+.auth-form small {
+    font-size: 12px;
+    color: var(--earth-brown);
+}
+
+.auth-button {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 15px;
+    background: var(--deep-forest);
+    color: var(--cotton-white);
+    border: none;
+    text-align: center;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.auth-button:hover {
+    color: var(--cotton-white);
+    opacity: 0.85;
+}
+
+.auth-switch {
+    margin-top: 25px;
+    margin-bottom: 0;
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-switch a {
+    color: var(--deep-forest);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   ОСОБИСТИЙ КАБІНЕТ
+   ========================================= */
+
+.profile-section {
+    min-height: 80vh;
+    padding: 140px 7% 70px;
+    background: var(--cotton-white);
+    color: var(--deep-forest);
+}
+
+.profile-section h1 {
+    font-size: 36px;
+}
+
+.profile-welcome {
+    margin: 15px 0 35px;
+    font-size: 18px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.profile-card {
+    padding: 30px;
+    background: var(--warm-cream);
+    min-width: 0;
+}
+
+.profile-card h2 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.profile-icon {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(76, 57, 38, 0.2);
+    font-size: 14px;
+}
+
+.profile-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.logout-button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    border: 1px solid var(--deep-forest);
+    color: var(--deep-forest);
+    background: transparent;
+}
+
+.logout-button:hover {
+    background: var(--deep-forest);
+    color: var(--cotton-white);
+}
+
+
+/* =========================================
+   СИСТЕМНІ ПОВІДОМЛЕННЯ
+   ========================================= */
+
+.flash-container {
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 30px);
+    max-width: 550px;
+    z-index: 2000;
+}
+
+.flash-container .alert {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Адаптивність */
+
+@media (max-width: 768px) {
+
+    .auth-section {
+        padding: 110px 15px 40px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .auth-card h1 {
+        font-size: 23px;
+    }
+
+    .profile-section {
+        padding: 110px 5% 40px;
+    }
+
+    .profile-section h1 {
+        font-size: 28px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .profile-row strong {
+        text-align: left;
+    }
+}
+
+

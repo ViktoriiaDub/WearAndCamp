@@ -1,0 +1,247 @@
+
+{% extends "base.html" %}
+
+{% block title %}Каталог | Wear & Camp{% endblock %}
+
+{% block content %}
+
+<section class="full-catalog">
+
+    <h1 class="catalog-title">Каталог товарів</h1>
+
+    <div class="catalog-layout">
+
+        <!-- Панель фільтрації -->
+        <aside class="catalog-filters">
+
+            <h2>Фільтри</h2>
+
+            <form method="GET"
+                  action="{{ url_for('catalog.catalog_page') }}">
+
+                <label>Пошук</label>
+
+                <input type="search"
+                       name="search"
+                       placeholder="Назва товару"
+                       value="{{ search }}">
+
+                <label>Категорія</label>
+
+                <select name="category"
+                        onchange="this.form.elements['subcategory'].value=''; this.form.submit()">
+
+                    <option value="">Усі категорії</option>
+
+                    {% for category in categories %}
+
+                        <option value="{{ category.id }}"
+                            {% if category_id == category.id %}
+                                selected
+                            {% endif %}>
+
+                            {{ category.name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <label>Підкатегорія</label>
+
+                <select name="subcategory">
+
+                    <option value="">Усі підкатегорії</option>
+
+                    {% for subcategory in subcategories %}
+
+                        <option value="{{ subcategory.id }}"
+                            {% if subcategory_id == subcategory.id %}
+                                selected
+                            {% endif %}>
+
+                            {{ subcategory.name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <label>Ціна, грн</label>
+
+                <div class="price-filter">
+
+                    <input type="number"
+                           name="min_price"
+                           min="0"
+                           placeholder="Від"
+                           value="{{ min_price if min_price is not none else '' }}">
+
+                    <input type="number"
+                           name="max_price"
+                           min="0"
+                           placeholder="До"
+                           value="{{ max_price if max_price is not none else '' }}">
+
+                </div>
+
+                <label class="stock-checkbox">
+
+                    <input type="checkbox"
+                           name="in_stock"
+                           value="1"
+                           {% if in_stock %}checked{% endif %}>
+
+                    Тільки в наявності
+
+                </label>
+
+                <label>Сортування</label>
+
+                <select name="sort">
+
+                    <option value="">За замовчуванням</option>
+
+                    <option value="price_asc"
+                        {% if sort == 'price_asc' %}selected{% endif %}>
+                        Від дешевих до дорогих
+                    </option>
+
+                    <option value="price_desc"
+                        {% if sort == 'price_desc' %}selected{% endif %}>
+                        Від дорогих до дешевих
+                    </option>
+
+                    <option value="name_asc"
+                        {% if sort == 'name_asc' %}selected{% endif %}>
+                        За назвою
+                    </option>
+
+                </select>
+
+                <button type="submit"
+                        class="filter-button">
+                    Застосувати
+                </button>
+
+                <a href="{{ url_for('catalog.catalog_page') }}"
+                   class="reset-filters">
+                    Скинути фільтри
+                </a>
+
+            </form>
+
+        </aside>
+
+        <!-- Результати пошуку -->
+        <div class="catalog-results">
+
+            <p class="catalog-count">
+                Знайдено товарів: {{ products | length }}
+            </p>
+
+            {% if products %}
+
+                <div class="product-grid">
+
+                    {% for product in products %}
+
+                        <article class="product-card">
+
+                            <div class="product-image-wrapper">
+
+                                {% if product_image_exists(product.image) %}
+
+                                    <img src="{{ url_for('static', filename=product.image) }}"
+                                         class="product-image"
+                                         alt="{{ product.name }}"
+                                         loading="lazy">
+
+                                {% else %}
+
+                                    <div class="product-placeholder">
+                                        <i data-lucide="package"></i>
+                                        <span>Фото товару</span>
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="product-info">
+
+                                <h3>
+                                    <a href="{{ url_for('catalog.product_detail', product_id=product.id) }}"
+                                       class="product-title-link stretched-link">
+
+                                        {{ product.name }}
+
+                                    </a>
+                                </h3>
+
+                                <p class="product-description">
+                                    {{ product.description }}
+                                </p>
+
+                                {% if product.stock > 0 %}
+
+                                    <span class="stock-status in-stock">
+                                        В наявності
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="stock-status out-of-stock">
+                                        Немає в наявності
+                                    </span>
+
+                                {% endif %}
+
+                                <div class="product-bottom">
+
+                                    <span class="product-price">
+                                        {{ "%.2f"|format(product.price) }} ₴
+                                    </span>
+
+                                    <button type="button"
+                                            class="add-to-cart"
+                                            aria-label="Додати до кошика"
+                                            disabled>
+
+                                        <i class="bi bi-bag"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-catalog">
+
+                    <i data-lucide="search"></i>
+
+                    <h3>Товарів не знайдено</h3>
+
+                    <p>Спробуйте змінити параметри пошуку.</p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

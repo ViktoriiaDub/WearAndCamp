@@ -6,7 +6,7 @@ from models import db, Category, Product
 
 def seed_database():
     # Зчитуємо початкові дані
-    path = Path(__file__).parent / 'products.json'
+    path = Path(__file__).resolve().parent / 'data' / 'products.json'
     data = json.loads(path.read_text(encoding='utf-8'))
 
     with app.app_context():

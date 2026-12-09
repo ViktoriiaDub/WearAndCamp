@@ -68,3 +68,23 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+// Автоматичне закриття системних повідомлень
+document.addEventListener("DOMContentLoaded", function () {
+
+    const alerts = document.querySelectorAll(
+        ".flash-container .alert"
+    );
+
+    alerts.forEach(function (alert) {
+
+        setTimeout(function () {
+
+            if (alert.isConnected) {
+                bootstrap.Alert.getOrCreateInstance(alert).close();
+            }
+
+        }, 5000);
+
+    });
+
+});

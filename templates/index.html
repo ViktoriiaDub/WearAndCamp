@@ -27,10 +27,10 @@
     <div class="carousel-inner">
 
         {% set slides = [
-        ('banner_1.jpg', 'Ближче до природи'),
-        ('banner_2.jpg', ''),
-         ('banner_3.jpg', 'Відкривай нові горизонти'),
-         ('banner_4.jpg', 'За межами звичного')
+            ('banner_1.jpg', 'Ближче до природи'),
+            ('banner_2.jpg', ''),
+            ('banner_3.jpg', 'Відкривай нові горизонти'),
+            ('banner_4.jpg', 'За межами звичного')
         ] %}
 
         {% for image, slogan in slides %}
@@ -68,16 +68,20 @@
             type="button"
             data-bs-target="#heroCarousel"
             data-bs-slide="prev">
+
         <span class="carousel-control-prev-icon"></span>
         <span class="visually-hidden">Попередній</span>
+
     </button>
 
     <button class="carousel-control-next"
             type="button"
             data-bs-target="#heroCarousel"
             data-bs-slide="next">
+
         <span class="carousel-control-next-icon"></span>
         <span class="visually-hidden">Наступний</span>
+
     </button>
 
     <!-- Кнопка призупинення слайдера -->
@@ -85,7 +89,9 @@
             id="carousel-toggle"
             class="carousel-toggle"
             aria-label="Призупинити слайдер">
+
         <i class="bi bi-pause-fill"></i>
+
     </button>
 
 </section>
@@ -96,40 +102,47 @@
 
     <h2>Спорядження для тебе</h2>
 
-    {% set categories = [
-        ('Намети', 'tent', 'tents'),
-        ('Спальники', 'sleeping-bag.svg', 'sleeping-bags'),
-        ('Рюкзаки', 'backpack', 'backpacks'),
-        ('Меблі', 'camping-chair.svg', 'furniture'),
-        ('Освітлення', 'flashlight', 'lighting'),
-        ('Посуд', 'cooking-pot', 'cookware'),
-        ('Одяг', 'shirt', 'clothing'),
-        ('Взуття', 'footprints', 'footwear')
-    ] %}
+    {% set category_icons = {
+        'Намети': ('Намети', 'tent'),
+        'Спальні мішки': ('Спальники', 'sleeping-bag.svg'),
+        'Рюкзаки': ('Рюкзаки', 'backpack'),
+        'Кемпінгові меблі': ('Меблі', 'camping-chair.svg'),
+        'Туристичні меблі': ('Меблі', 'camping-chair.svg'),
+        'Освітлення': ('Освітлення', 'flashlight'),
+        'Туристичний посуд': ('Посуд', 'cooking-pot'),
+        'Туристичний одяг': ('Одяг', 'shirt'),
+        'Туристичне взуття': ('Взуття', 'footprints')
+    } %}
 
     <div class="category-grid">
 
-        {% for name, icon, anchor in categories %}
+        {% for section in catalog_sections %}
 
-        <a href="#{{ anchor }}" class="category-link">
+            {% set name, icon = category_icons.get(
+                section.category.name,
+                (section.category.name, 'package')
+            ) %}
 
-            <!-- Власні SVG-іконки -->
-            {% if icon.endswith('.svg') %}
+            <a href="#category-{{ section.category.id }}"
+               class="category-link">
 
-                <img src="{{ url_for('static', filename='icons/' + icon) }}"
-                     class="category-icon"
-                     alt="">
+                <!-- Власні SVG-іконки -->
+                {% if icon.endswith('.svg') %}
 
-            <!-- Іконки з бібліотеки Lucide -->
-            {% else %}
+                    <img src="{{ url_for('static', filename='icons/' + icon) }}"
+                         class="category-icon"
+                         alt="">
 
-                <i data-lucide="{{ icon }}"></i>
+                <!-- Іконки з бібліотеки Lucide -->
+                {% else %}
 
-            {% endif %}
+                    <i data-lucide="{{ icon }}"></i>
 
-            <span>{{ name }}</span>
+                {% endif %}
 
-        </a>
+                <span>{{ name }}</span>
+
+            </a>
 
         {% endfor %}
 
@@ -138,16 +151,159 @@
 </section>
 
 
-<!-- Майбутній каталог товарів -->
+<!-- Каталог товарів -->
 <section class="catalog-section" id="catalog">
 
-    {% for name, icon, anchor in categories %}
+    {% for section in catalog_sections %}
 
-    <section class="product-section" id="{{ anchor }}">
+    <section class="product-section"
+             id="category-{{ section.category.id }}">
 
-        <h2>{{ name }}</h2>
+        <!-- Назва та опис категорії -->
+        <div class="section-heading">
 
-        <!-- Тут відображатимуться товари з бази даних -->
+            <h2>{{ section.category.name }}</h2>
+
+            {% if section.category.description %}
+                <p>{{ section.category.description }}</p>
+            {% endif %}
+
+        </div>
+
+        <!-- Інтерактивні підкатегорії -->
+        <div class="subcategory-list">
+
+            {% for subcategory in section.subcategories %}
+
+                <a href="{{ url_for(
+                    'catalog.catalog_page',
+                    category=section.category.id,
+                    subcategory=subcategory.id
+                ) }}"
+                   class="subcategory-item">
+
+                    {{ subcategory.name }}
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Сітка товарів -->
+        <div class="product-grid">
+
+            {% for product in section.products %}
+
+            <article class="product-card">
+
+                <!-- Зображення товару -->
+                <div class="product-image-wrapper">
+
+                    {% if product_image_exists(product.image) %}
+
+                        <img src="{{ url_for('static', filename=product.image) }}"
+                             class="product-image"
+                             alt="{{ product.name }}"
+                             loading="lazy">
+
+                    {% else %}
+
+                        <div class="product-placeholder">
+
+                            <i data-lucide="package"></i>
+                            <span>Фото товару</span>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Інформація про товар -->
+                <div class="product-info">
+
+                    <span class="product-category">
+                        {{ section.category.name }}
+                    </span>
+
+                    <h3>
+
+                        <a href="{{ url_for(
+                            'catalog.product_detail',
+                            product_id=product.id
+                        ) }}"
+                           class="product-title-link stretched-link">
+
+                            {{ product.name }}
+
+                        </a>
+
+                    </h3>
+
+                    <p class="product-features">
+                        {{ product.features or '' }}
+                    </p>
+
+                    <p class="product-description">
+                        {{ product.description }}
+                    </p>
+
+                    <!-- Наявність товару -->
+                    {% if product.stock > 0 %}
+
+                        <span class="stock-status in-stock">
+                            В наявності
+                        </span>
+
+                    {% else %}
+
+                        <span class="stock-status out-of-stock">
+                            Немає в наявності
+                        </span>
+
+                    {% endif %}
+
+                    <!-- Ціна та кнопка кошика -->
+                    <div class="product-bottom">
+
+                        <span class="product-price">
+                            {{ "%.2f"|format(product.price) }} ₴
+                        </span>
+
+                        <button type="button"
+                                class="add-to-cart"
+                                aria-label="Додати до кошика"
+                                disabled>
+
+                            <i class="bi bi-bag"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Перехід до повного каталогу категорії -->
+        <div class="section-bottom">
+
+            <a href="{{ url_for(
+                'catalog.catalog_page',
+                category=section.category.id
+            ) }}"
+               class="view-all-button">
+
+                Переглянути всі
+
+            </a>
+
+        </div>
 
     </section>
 
@@ -162,7 +318,7 @@
     <h2>Про Wear &amp; Camp</h2>
 
     <p>
-        Wear &amp; Camp — магазин туристичного спорядження,
+        Wear &amp; Camp- магазин туристичного спорядження,
         одягу та аксесуарів для активного відпочинку.
         Усе необхідне для твоєї наступної подорожі.
     </p>

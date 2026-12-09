@@ -1,0 +1,109 @@
+
+{% extends "base.html" %}
+
+{% block title %}Особистий кабінет | Wear & Camp{% endblock %}
+
+{% block content %}
+
+<section class="profile-section">
+
+    <h1>Особистий кабінет</h1>
+
+    <p class="profile-welcome">
+        Вітаємо, {{ current_user.username }}!
+    </p>
+
+    <div class="profile-grid">
+
+        <!-- Особисті дані -->
+        <div class="profile-card">
+
+            <i class="bi bi-person-circle profile-icon"></i>
+
+            <h2>Особисті дані</h2>
+
+            <div class="profile-row">
+
+                <span>Ім'я користувача</span>
+
+                <strong>{{ current_user.username }}</strong>
+
+            </div>
+
+            <div class="profile-row">
+
+                <span>Електронна пошта</span>
+
+                <strong>{{ current_user.email }}</strong>
+
+            </div>
+
+            <div class="profile-row">
+
+                <span>Дата реєстрації</span>
+
+                <strong>
+                    {{ current_user.created_at.strftime('%d.%m.%Y') }}
+                </strong>
+
+            </div>
+
+            <div class="profile-row">
+
+                <span>Тип облікового запису</span>
+
+                <strong>
+
+                    {% if current_user.role == 'admin' %}
+                        Адміністратор
+                    {% else %}
+                        Покупець
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+        <!-- Додаткові можливості -->
+        <div class="profile-card">
+
+            <h2>Мої покупки</h2>
+
+            <p>
+                Тут відображатимуться ваші замовлення
+                та персональні рекомендації.
+            </p>
+
+            <a href="{{ url_for('catalog.catalog_page') }}"
+               class="auth-button">
+
+                Перейти до каталогу
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Вихід з облікового запису -->
+    <form method="POST"
+          action="{{ url_for('auth.logout') }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <button type="submit" class="logout-button">
+
+            <i class="bi bi-box-arrow-right"></i>
+            Вийти з облікового запису
+
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

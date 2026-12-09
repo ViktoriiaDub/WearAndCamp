@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block title %}Вхід | Wear & Camp{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <h1>Вхід до облікового запису</h1>
+
+        <p class="auth-subtitle">
+            Раді бачити тебе знову.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('auth.login') }}"
+              class="auth-form">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label for="email">Електронна пошта</label>
+
+            <input type="email"
+                   id="email"
+                   name="email"
+                   maxlength="120"
+                   autocomplete="email"
+                   value="{{ request.form.get('email', '') }}"
+                   required>
+
+            <label for="password">Пароль</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   maxlength="128"
+                   autocomplete="current-password"
+                   required>
+
+            <button type="submit" class="auth-button">
+                Увійти
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+
+            Ще не маєте облікового запису?
+
+            <a href="{{ url_for('auth.register') }}">
+                Зареєструватися
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,154 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} | Wear & Camp{% endblock %}
+
+{% block content %}
+
+<section class="product-detail-section">
+
+    <!-- Повернення до повного каталогу -->
+    <a href="{{ url_for('catalog.catalog_page') }}"
+       class="back-link">
+        ← Повернутися до каталогу
+    </a>
+
+    <div class="product-detail-grid">
+
+        <!-- Фотографія товару -->
+        <div class="product-detail-image">
+
+            {% if product_image_exists(product.image) %}
+
+                <img src="{{ url_for('static', filename=product.image) }}"
+                     alt="{{ product.name }}">
+
+            {% else %}
+
+                <div class="product-placeholder">
+                    <i data-lucide="package"></i>
+                    <span>Фото товару</span>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Інформація про товар -->
+        <div class="product-detail-info">
+
+            <h1>{{ product.name }}</h1>
+
+            <!-- Наявність товару -->
+            {% if product.stock > 0 %}
+
+                <span class="stock-status in-stock">
+                    В наявності
+                </span>
+
+            {% else %}
+
+                <span class="stock-status out-of-stock">
+                    Немає в наявності
+                </span>
+
+            {% endif %}
+
+            <!-- Ціна -->
+            <p class="detail-price">
+                {{ "%.2f"|format(product.price) }} ₴
+            </p>
+
+            <!-- Опис товару -->
+            <p class="detail-description">
+                {{ product.description }}
+            </p>
+
+            <!-- Кнопка додавання до кошика -->
+            <button class="detail-cart-button"
+                    type="button"
+                    disabled>
+
+                <i class="bi bi-bag"></i>
+                Додати до кошика
+
+            </button>
+
+            <!-- Характеристики товару -->
+            {% if product.attributes %}
+
+            <div class="detail-attributes">
+
+                <h2>Характеристики</h2>
+
+                {% set labels = {
+                    'capacity': 'Місткість',
+                    'season': 'Сезон',
+                    'waterproof': 'Водостійкість',
+                    'weight': 'Вага',
+                    'volume': "Об’єм",
+                    'material': 'Матеріал',
+                    'size': 'Розмір',
+                    'sizes': 'Розміри',
+                    'temperature': 'Температура',
+                    'comfort_temperature': 'Температура комфорту',
+                    'max_load': 'Максимальне навантаження',
+                    'brightness': 'Яскравість',
+                    'power': 'Живлення'
+                } %}
+
+                {% for key, value in product.attributes.items() %}
+
+                    <div class="attribute-row">
+
+                        <span>{{ labels.get(key, key) }}</span>
+
+                        <strong>
+
+                            {% if value is sameas true %}
+
+                                Так
+
+                            {% elif value is sameas false %}
+
+                                Ні
+
+                            {% elif key == 'capacity' and value is number %}
+
+                                {{ value }} ос.
+
+                            {% elif key == 'volume' and value is number %}
+
+                                {{ value }} л
+
+                            {% elif key == 'waterproof' and value is number %}
+
+                                {{ value }} мм
+
+                            {% elif value is iterable and value is not string and value is not mapping %}
+
+                                {{ value | join(', ') }}
+
+                            {% else %}
+
+                                {{ value }}
+
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
