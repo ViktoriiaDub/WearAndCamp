@@ -10,6 +10,7 @@ from sqlalchemy.engine import Engine
 
 from routes.catalog import catalog_bp
 from routes.auth import auth_bp
+from routes.admin import admin_bp
 
 from pathlib import Path
 
@@ -102,13 +103,25 @@ def load_user(user_id):
 # Підключення модулів маршрутів
 app.register_blueprint(catalog_bp)
 app.register_blueprint(auth_bp)
+app.register_blueprint(admin_bp)
 
 
 # Створення таблиць
 with app.app_context():
     db.create_all()
 
+# Перевірка наявності фотографії товару
+@app.template_global()
+def product_image_exists(image):
+
+    if not image:
+        return False
+
+    image_path = Path(app.static_folder) / image
+
+    return image_path.is_file()
 
 # Запуск локального сервера
 if __name__ == "__main__":
     app.run(debug=True)
+    

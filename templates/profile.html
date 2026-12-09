@@ -18,7 +18,11 @@
         <!-- Особисті дані -->
         <div class="profile-card">
 
-            <i class="bi bi-person-circle profile-icon"></i>
+            {% if current_user.role == 'admin' %}
+                <i class="bi bi-shield-check profile-icon"></i>
+            {% else %}
+                <i class="bi bi-person-circle profile-icon"></i>
+            {% endif %}
 
             <h2>Особисті дані</h2>
 
@@ -66,22 +70,45 @@
 
         </div>
 
-        <!-- Додаткові можливості -->
+        <!-- Можливості відповідно до ролі -->
         <div class="profile-card">
 
-            <h2>Мої покупки</h2>
+            {% if current_user.role == 'admin' %}
 
-            <p>
-                Тут відображатимуться ваші замовлення
-                та персональні рекомендації.
-            </p>
+                <!-- Кабінет адміністратора -->
+                <h2>Управління магазином</h2>
 
-            <a href="{{ url_for('catalog.catalog_page') }}"
-               class="auth-button">
+                <p>
+                    Управління користувачами, товарами
+                    та асортиментом інтернет-магазину.
+                </p>
 
-                Перейти до каталогу
+                <a href="{{ url_for('admin.dashboard') }}"
+                   class="auth-button">
 
-            </a>
+                    <i class="bi bi-gear"></i>
+                    Адміністративна панель
+
+                </a>
+
+            {% else %}
+
+                <!-- Кабінет покупця -->
+                <h2>Мої покупки</h2>
+
+                <p>
+                    Тут відображатимуться ваші замовлення
+                    та персональні рекомендації.
+                </p>
+
+                <a href="{{ url_for('catalog.catalog_page') }}"
+                   class="auth-button">
+
+                    Перейти до каталогу
+
+                </a>
+
+            {% endif %}
 
         </div>
 

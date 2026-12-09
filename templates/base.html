@@ -75,22 +75,41 @@
 
                 </button>
 
-                <!-- Особистий кабінет -->
+                <!-- Навігація відповідно до ролі користувача -->
                 {% if current_user.is_authenticated %}
 
-                    <button type="button"
-                            aria-label="Особистий кабінет"
-                            title="{{ current_user.username }}"
-                            onclick="window.location.href='{{ url_for('auth.profile') }}'">
+                    {% if current_user.role == 'admin' %}
 
-                        <i class="bi bi-person-fill"></i>
+                        <!-- Адміністративна панель -->
+                        <button type="button"
+                                aria-label="Адміністративна панель"
+                                title="Адміністративна панель"
+                                onclick="window.location.href='{{ url_for('admin.dashboard') }}'">
 
-                    </button>
+                            <i class="bi bi-gear"></i>
+
+                        </button>
+
+                    {% else %}
+
+                        <!-- Особистий кабінет покупця -->
+                        <button type="button"
+                                aria-label="Особистий кабінет"
+                                title="{{ current_user.username }}"
+                                onclick="window.location.href='{{ url_for('auth.profile') }}'">
+
+                            <i class="bi bi-person-fill"></i>
+
+                        </button>
+
+                    {% endif %}
 
                 {% else %}
 
+                    <!-- Вхід до облікового запису -->
                     <button type="button"
                             aria-label="Увійти"
+                            title="Увійти"
                             onclick="window.location.href='{{ url_for('auth.login') }}'">
 
                         <i class="bi bi-person"></i>
@@ -99,14 +118,18 @@
 
                 {% endif %}
 
-                <!-- Кошик -->
-                <button type="button"
-                        aria-label="Кошик"
-                        disabled>
+                <!-- Кошик доступний у навігації покупця та гостя -->
+                {% if not current_user.is_authenticated or current_user.role != 'admin' %}
 
-                    <i class="bi bi-bag"></i>
+                    <button type="button"
+                            aria-label="Кошик"
+                            disabled>
 
-                </button>
+                        <i class="bi bi-bag"></i>
+
+                    </button>
+
+                {% endif %}
 
             </div>
 

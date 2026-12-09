@@ -1,0 +1,125 @@
+
+{% extends "base.html" %}
+
+{% block title %}Користувачі | Wear & Camp{% endblock %}
+
+{% block content %}
+
+<section class="admin-section">
+
+    <a href="{{ url_for('admin.dashboard') }}"
+       class="back-link">
+        ← Адміністративна панель
+    </a>
+
+    <h1>Управління користувачами</h1>
+
+    <p class="admin-subtitle">
+        Зареєстровано користувачів: {{ users|length }}
+    </p>
+
+    <div class="admin-table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ім'я користувача</th>
+                    <th>Електронна пошта</th>
+                    <th>Дата реєстрації</th>
+                    <th>Роль</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for user in users %}
+
+                <tr>
+
+                    <td>{{ user.id }}</td>
+
+                    <td>{{ user.username }}</td>
+
+                    <td>{{ user.email }}</td>
+
+                    <td>
+                        {{ user.created_at.strftime('%d.%m.%Y') }}
+                    </td>
+
+                    <td>
+
+                        {% if user.role == 'admin' %}
+
+                            <span class="role-badge role-admin">
+                                Адміністратор
+                            </span>
+
+                        {% else %}
+
+                            <span class="role-badge role-customer">
+                                Покупець
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if user.id == current_user.id %}
+
+                            <span class="current-account">
+                                Ваш обліковий запис
+                            </span>
+
+                        {% else %}
+
+                            <form method="POST"
+                                  class="role-form"
+                                  action="{{ url_for('admin.update_role', user_id=user.id) }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <select name="role">
+
+                                    <option value="customer"
+                                        {% if user.role == 'customer' %}selected{% endif %}>
+                                        Покупець
+                                    </option>
+
+                                    <option value="admin"
+                                        {% if user.role == 'admin' %}selected{% endif %}>
+                                        Адміністратор
+                                    </option>
+
+                                </select>
+
+                                <button type="submit"
+                                        class="admin-button">
+                                    Зберегти
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

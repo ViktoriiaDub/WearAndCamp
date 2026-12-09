@@ -59,11 +59,15 @@ def register():
     return render_template("register.html")
 
 
-# Вхід
+# Вхід до облікового запису
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
 
     if current_user.is_authenticated:
+
+        if current_user.role == "admin":
+            return redirect(url_for("admin.dashboard"))
+
         return redirect(url_for("auth.profile"))
 
     if request.method == "POST":
@@ -77,6 +81,10 @@ def login():
             login_user(user)
 
             flash("Ви успішно увійшли.", "success")
+
+            # Перенаправлення відповідно до ролі
+            if user.role == "admin":
+                return redirect(url_for("admin.dashboard"))
 
             return redirect(url_for("auth.profile"))
 

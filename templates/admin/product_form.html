@@ -1,0 +1,155 @@
+
+{% extends "base.html" %}
+
+{% block title %}Редагування товару | Wear & Camp{% endblock %}
+
+{% block content %}
+
+<section class="admin-section">
+
+    <a href="{{ url_for('admin.products') }}"
+       class="back-link">
+        ← Управління товарами
+    </a>
+
+    <h1>
+        {% if product %}
+            Редагування товару
+        {% else %}
+            Додавання товару
+        {% endif %}
+    </h1>
+
+    <form method="POST" class="admin-product-form">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label for="name">Назва товару</label>
+
+        <input type="text"
+               id="name"
+               name="name"
+               maxlength="150"
+               value="{{ request.form.get('name', product.name if product else '') }}"
+               required>
+
+        <label for="category_id">Підкатегорія</label>
+
+        <select id="category_id"
+                name="category_id"
+                required>
+
+            {% for category in categories %}
+
+                <option value="{{ category.id }}"
+                    {% if request.form.get('category_id', product.category_id if product else '')|int == category.id %}
+                        selected
+                    {% endif %}>
+
+                    {{ category.name }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label for="description">Опис товару</label>
+
+        <textarea id="description"
+                  name="description"
+                  rows="4"
+                  required>{{ request.form.get('description', product.description if product else '') }}</textarea>
+
+        <label for="features">
+            Текстові характеристики
+        </label>
+
+        <textarea id="features"
+                  name="features"
+                  rows="3">{{ request.form.get('features', (product.features or '') if product else '') }}</textarea>
+
+        <small>
+            Ключові слова для рекомендаційної системи.
+        </small>
+
+        <div class="admin-form-grid">
+
+            <div>
+
+                <label for="price">Ціна, грн</label>
+
+                <input type="number"
+                       id="price"
+                       name="price"
+                       min="0.01"
+                       step="0.01"
+                       value="{{ request.form.get('price', product.price if product else '') }}"
+                       required>
+
+            </div>
+
+            <div>
+
+                <label for="stock">Кількість на складі</label>
+
+                <input type="number"
+                       id="stock"
+                       name="stock"
+                       min="0"
+                       value="{{ request.form.get('stock', product.stock if product else 0) }}"
+                       required>
+
+            </div>
+
+        </div>
+
+        <label for="image">Шлях до зображення</label>
+
+        <input type="text"
+               id="image"
+               name="image"
+               value="{{ request.form.get('image', (product.image or '') if product else '') }}"
+               placeholder="images/products/product.webp">
+
+        <label for="attributes">
+            Структуровані характеристики (JSON)
+        </label>
+
+        <textarea id="attributes"
+                  name="attributes"
+                  rows="6">{{ request.form.get('attributes', (product.attributes|tojson(indent=4)) if product else '{}') }}</textarea>
+
+        <small>
+            Наприклад: {"capacity": 2, "season": "Літо"}
+        </small>
+
+        <label class="admin-checkbox">
+
+            <input type="checkbox"
+                   name="is_active"
+                   value="1"
+                   {% if request.method == 'POST' %}
+                       {% if request.form.get('is_active') == '1' %}checked{% endif %}
+                   {% elif not product or product.is_active %}
+                       checked
+                   {% endif %}>
+
+            Відображати товар у каталозі
+
+        </label>
+
+        <button type="submit" class="admin-button">
+
+            <i class="bi bi-check-lg"></i>
+            Зберегти товар
+
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

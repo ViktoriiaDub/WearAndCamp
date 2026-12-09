@@ -1404,4 +1404,326 @@ button {
     }
 }
 
+/* =========================================
+   АДМІНІСТРАТИВНА ПАНЕЛЬ
+   ========================================= */
+
+.admin-section {
+    min-height: 80vh;
+    padding: 140px 7% 70px;
+    background: var(--cotton-white);
+    color: var(--deep-forest);
+}
+
+.admin-section h1 {
+    font-size: 36px;
+}
+
+.admin-subtitle {
+    margin: 15px 0 35px;
+    color: var(--earth-brown);
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.admin-stat {
+    background: var(--warm-cream);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.admin-stat i {
+    font-size: 32px;
+}
+
+.admin-stat strong {
+    font-size: 36px;
+    font-weight: 600;
+}
+
+.admin-stat span {
+    font-size: 14px;
+}
+
+.admin-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.admin-action-card {
+    background: var(--warm-cream);
+    padding: 30px;
+}
+
+.admin-action-card h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+
+    .admin-section {
+        padding: 110px 5% 40px;
+    }
+
+    .admin-section h1 {
+        font-size: 28px;
+    }
+
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .admin-stat {
+        padding: 20px 10px;
+    }
+
+    .admin-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   УПРАВЛІННЯ КОРИСТУВАЧАМИ
+   ========================================= */
+
+.admin-table-wrapper {
+    overflow-x: auto;
+    background: var(--warm-cream);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+
+.admin-table th {
+    background: var(--deep-forest);
+    color: var(--cotton-white);
+    padding: 18px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 18px;
+    border-bottom: 1px solid rgba(76, 57, 38, 0.15);
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(25, 39, 21, 0.04);
+}
+
+.admin-button {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--deep-forest);
+    color: var(--cotton-white);
+    border: 1px solid var(--deep-forest);
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.admin-button:hover {
+    opacity: 0.85;
+    color: var(--cotton-white);
+}
+
+.role-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.role-form select {
+    padding: 11px;
+    background: var(--cotton-white);
+    color: var(--deep-forest);
+    border: 1px solid rgba(76, 57, 38, 0.3);
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.role-admin {
+    background: var(--deep-forest);
+    color: var(--cotton-white);
+}
+
+.role-customer {
+    background: #DDE5D5;
+    color: var(--deep-forest);
+}
+
+.current-account {
+    font-size: 13px;
+    color: var(--earth-brown);
+}
+
+@media (max-width: 768px) {
+
+    .admin-table {
+        min-width: 850px;
+    }
+
+    .admin-table td,
+    .admin-table th {
+        padding: 12px;
+    }
+}
+
+/* =========================================
+   УПРАВЛІННЯ ТОВАРАМИ
+   ========================================= */
+
+.admin-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.admin-toolbar p {
+    margin: 0;
+}
+
+.admin-product-image {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    background: white;
+}
+
+.admin-product-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-product-actions form {
+    margin: 0;
+}
+
+.admin-outline-button {
+    padding: 12px 16px;
+    border: 1px solid var(--deep-forest);
+    color: var(--deep-forest);
+    background: transparent;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.admin-outline-button:hover {
+    background: var(--deep-forest);
+    color: var(--cotton-white);
+}
+
+.product-hidden {
+    background: #E8D4CA;
+    color: #754838;
+}
+
+.admin-product-form {
+    max-width: 850px;
+    padding: 35px;
+    margin-top: 30px;
+    background: var(--warm-cream);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-product-form label {
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.admin-product-form input:not([type="checkbox"]),
+.admin-product-form textarea,
+.admin-product-form select {
+    width: 100%;
+    padding: 13px;
+    background: var(--cotton-white);
+    color: var(--deep-forest);
+    border: 1px solid rgba(76, 57, 38, 0.3);
+    font: inherit;
+}
+
+.admin-product-form textarea {
+    resize: vertical;
+}
+
+.admin-product-form small {
+    color: var(--earth-brown);
+    font-size: 12px;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.admin-form-grid label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.admin-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.admin-checkbox input {
+    accent-color: var(--deep-forest);
+}
+
+.admin-product-form .admin-button {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+
+    .admin-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .admin-product-form {
+        padding: 20px;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-product-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
 
