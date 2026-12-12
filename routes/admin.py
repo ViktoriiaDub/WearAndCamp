@@ -12,6 +12,7 @@ from models import db, User, Product, Category, Order
 from services.admin_service import (
     get_all_users,
     change_user_role,
+    change_user_status,
     get_all_products,
     get_product_categories,
     save_product,
@@ -76,6 +77,24 @@ def update_role(user_id):
     success, message = change_user_role(
         user_id,
         new_role,
+        current_user.id
+    )
+
+    flash(message, "success" if success else "danger")
+
+    return redirect(url_for("admin.users"))
+
+
+# Блокування та розблокування користувача
+@admin_bp.route("/users/<int:user_id>/status", methods=["POST"])
+@admin_required
+def update_status(user_id):
+
+    action = request.form.get("action", "")
+
+    success, message = change_user_status(
+        user_id,
+        action,
         current_user.id
     )
 

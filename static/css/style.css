@@ -2241,4 +2241,286 @@ button {
     }
 }
 
+/* ========================================
+   Рекомендаційна система
+======================================== */
+
+.recommendations-section {
+    margin-top: 70px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(76, 57, 38, 0.2);
+}
+
+.recommendations-section > h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #192715;
+    margin-bottom: 12px;
+}
+
+.recommendations-description {
+    font-size: 15px;
+    color: #4c3926;
+    margin-bottom: 30px;
+}
+
+.recommendations-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.recommendations-grid .product-card {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+}
+
+.recommendations-grid .product-image {
+    overflow: hidden;
+}
+
+.recommendations-grid .product-image img {
+    width: 100%;
+    object-fit: contain;
+}
+
+
+/* Адаптивність рекомендацій */
+
+@media (max-width: 1000px) {
+
+    .recommendations-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .recommendations-section {
+        margin-top: 40px;
+        padding-top: 25px;
+    }
+
+    .recommendations-section > h2 {
+        font-size: 23px;
+    }
+
+    .recommendations-description {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .recommendations-grid {
+        gap: 12px;
+    }
+}
+
+/* =========================================
+   Налаштування облікового запису
+   ========================================= */
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.profile-actions .auth-button,
+.profile-actions .account-outline-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: center;
+}
+
+.account-active-status {
+    color: #55794d;
+}
+
+.account-outline-button {
+    padding: 14px 20px;
+    border: 1px solid #192715;
+    background: transparent;
+    color: #192715;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.account-outline-button:hover {
+    background: #192715;
+    color: #f1ecd8;
+}
+
+.account-settings-section {
+    min-height: 75vh;
+    padding: 150px 20px 70px;
+    background: #f1ecd8;
+}
+
+.account-settings-card {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #f2e2cb;
+}
+
+.account-settings-card .back-link {
+    display: block;
+    margin-bottom: 25px;
+}
+
+.account-settings-card h1 {
+    font-size: 30px;
+    margin-bottom: 15px;
+    color: #192715;
+}
+
+.account-settings-description {
+    margin-bottom: 25px;
+    color: #4c3926;
+}
+
+.account-settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.account-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.account-form-group label {
+    font-weight: 600;
+    color: #192715;
+}
+
+.account-form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c8bba5;
+    background: #f1ecd8;
+    color: #192715;
+    font-size: 16px;
+    border-radius: 0;
+}
+
+.account-form-group input:focus {
+    outline: 2px solid #55794d;
+    outline-offset: 1px;
+}
+
+.account-form-group small {
+    color: #4c3926;
+    font-size: 13px;
+}
+
+.account-settings-form .auth-button {
+    width: 100%;
+}
+
+.account-cancel-link {
+    text-align: center;
+    text-decoration: none;
+    color: #4c3926;
+}
+
+.account-cancel-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+
+    .account-settings-section {
+        padding: 150px 15px 40px;
+    }
+
+    .account-settings-card {
+        padding: 22px;
+    }
+
+    .account-settings-card h1 {
+        font-size: 25px;
+    }
+
+    .profile-actions a {
+        font-size: 14px;
+    }
+}
+
+/* =========================================
+   Управління статусами користувачів
+   ========================================= */
+
+.account-status {
+    display: inline-block;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.account-active {
+    background-color: #dce7d5;
+    color: #355b32;
+}
+
+.account-blocked {
+    background-color: #f1d9d5;
+    color: #8c3838;
+}
+
+.user-management-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.status-form {
+    margin: 0;
+}
+
+.user-block-button,
+.user-unblock-button {
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.user-block-button {
+    color: #8c3838;
+    background-color: transparent;
+    border-color: #8c3838;
+}
+
+.user-block-button:hover {
+    background-color: #8c3838;
+    color: #ffffff;
+}
+
+.user-unblock-button {
+    color: #355b32;
+    background-color: transparent;
+    border-color: #355b32;
+}
+
+.user-unblock-button:hover {
+    background-color: #355b32;
+    color: #ffffff;
+}
+
+
 

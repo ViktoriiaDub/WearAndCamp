@@ -1,5 +1,12 @@
 
 from flask import Blueprint, render_template, abort, request
+from flask_login import current_user
+
+from services.recommendation_service import (
+    get_similar_products,
+    record_product_view,
+    get_personal_recommendations
+)
 
 from services.catalog_service import (
     get_catalog_sections,
@@ -18,9 +25,25 @@ catalog_bp = Blueprint("catalog", __name__)
 @catalog_bp.route("/")
 def index():
 
+    personal_recommendations = []
+
+    # Формування персоналізованих рекомендацій
+    # лише для авторизованого покупця
+    if current_user.is_authenticated:
+
+        if current_user.role == "customer":
+
+            personal_recommendations = (
+                get_personal_recommendations(
+                    current_user.id,
+                    limit=4
+                )
+            )
+
     return render_template(
         "index.html",
         catalog_sections=get_catalog_sections(),
+        personal_recommendations=personal_recommendations,
         product_image_exists=product_image_exists
     )
 
@@ -34,9 +57,26 @@ def product_detail(product_id):
     if product is None:
         abort(404)
 
+    # Збереження перегляду авторизованого покупця
+    if current_user.is_authenticated:
+
+        if current_user.role == "customer":
+
+            record_product_view(
+                current_user.id,
+                product.id
+            )
+
+    # Отримання схожих товарів за допомогою ML
+    recommendations = get_similar_products(
+        product_id,
+        limit=4
+    )
+
     return render_template(
         "product.html",
         product=product,
+        recommendations=recommendations,
         product_image_exists=product_image_exists
     )
 

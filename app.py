@@ -1,6 +1,6 @@
 
-from flask import Flask
-from flask_login import LoginManager
+from flask import Flask, render_template, send_from_directory
+from flask_login import LoginManager, logout_user
 from flask_wtf.csrf import CSRFProtect
 
 from models import db, User
@@ -96,9 +96,28 @@ login_manager.login_message_category = "warning"
 def load_user(user_id):
 
     try:
-        return db.session.get(User, int(user_id))
+        user = db.session.get(User, int(user_id))
+
+        # Заблокований користувач не отримує доступу
+        if user is None or user.is_blocked:
+            return None
+
+        return user
+
     except (ValueError, TypeError):
         return None
+
+
+# Припинення недійсного сеансу користувача
+@app.before_request
+def check_user_session():
+
+    from flask import session
+    from flask_login import current_user
+
+    if "_user_id" in session:
+        if not current_user.is_authenticated:
+            logout_user()
 
 
 # Підключення модулів маршрутів
@@ -112,6 +131,7 @@ app.register_blueprint(cart_bp)
 with app.app_context():
     db.create_all()
 
+
 # Перевірка наявності фотографії товару
 @app.template_global()
 def product_image_exists(image):
@@ -123,7 +143,29 @@ def product_image_exists(image):
 
     return image_path.is_file()
 
+
+# PWA: сторінка за відсутності з'єднання
+@app.route("/offline")
+def offline():
+
+    return render_template("offline.html")
+
+
+# PWA: доступ до Service Worker з кореня сайту
+@app.route("/service-worker.js")
+def service_worker():
+
+    response = send_from_directory(
+        app.static_folder,
+        "service-worker.js",
+        mimetype="application/javascript"
+    )
+
+    response.headers["Cache-Control"] = "no-cache"
+
+    return response
+
+
 # Запуск локального сервера
 if __name__ == "__main__":
-    app.run(debug=True)
-    
+    app.run(host="0.0.0.0", port=5000, debug=False)

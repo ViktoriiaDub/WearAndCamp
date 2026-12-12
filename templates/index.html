@@ -97,6 +97,121 @@
 </section>
 
 
+<!-- Персоналізовані рекомендації -->
+{% if personal_recommendations %}
+
+<section class="catalog-section" id="personal-recommendations">
+
+    <section class="product-section">
+
+        <div class="section-heading">
+
+            <h2>Рекомендовано для вас</h2>
+
+            <p>
+                Спорядження, підібране відповідно
+                до ваших інтересів та переглядів.
+            </p>
+
+        </div>
+
+        <div class="product-grid">
+
+            {% for item in personal_recommendations %}
+
+                {% with product = item.product %}
+
+                <article class="product-card">
+
+                    <!-- Зображення товару -->
+                    <div class="product-image-wrapper">
+
+                        {% if product_image_exists(product.image) %}
+
+                            <img src="{{ url_for('static', filename=product.image) }}"
+                                 class="product-image"
+                                 alt="{{ product.name }}"
+                                 loading="lazy">
+
+                        {% else %}
+
+                            <div class="product-placeholder">
+
+                                <i data-lucide="package"></i>
+                                <span>Фото товару</span>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Інформація про товар -->
+                    <div class="product-info">
+
+                        <h3>
+
+                            <a href="{{ url_for(
+                                'catalog.product_detail',
+                                product_id=product.id
+                            ) }}"
+                               class="product-title-link stretched-link">
+
+                                {{ product.name }}
+
+                            </a>
+
+                        </h3>
+
+                        <p class="product-features">
+                            {{ product.features or '' }}
+                        </p>
+
+                        <p class="product-description">
+                            {{ product.description }}
+                        </p>
+
+                        {% if product.stock > 0 %}
+
+                            <span class="stock-status in-stock">
+                                В наявності
+                            </span>
+
+                        {% else %}
+
+                            <span class="stock-status out-of-stock">
+                                Немає в наявності
+                            </span>
+
+                        {% endif %}
+
+                        <div class="product-bottom">
+
+                            <span class="product-price">
+                                {{ "%.2f"|format(product.price) }} ₴
+                            </span>
+
+                            {% include "components/add_to_cart.html" %}
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% endwith %}
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endif %}
+
+
 <!-- Блок категорій -->
 <section class="categories-section" id="categories">
 

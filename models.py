@@ -1,3 +1,4 @@
+
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime, timezone
 from flask_login import UserMixin
@@ -17,6 +18,19 @@ class User(UserMixin, db.Model):
     role = db.Column(db.String(20), nullable=False, default="customer")
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
+    # Статус блокування облікового запису
+    is_blocked = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False,
+        server_default=db.false()
+    )
+
+    # Перевірка активності облікового запису для Flask-Login
+    @property
+    def is_active(self):
+        return not self.is_blocked
+
 
 # 2. Таблиця категорій
 class Category(db.Model):
@@ -28,10 +42,10 @@ class Category(db.Model):
 
     # Ідентифікатор батьківської категорії
     parent_id = db.Column(
-    db.Integer,
-    db.ForeignKey("categories.id"),
-    nullable=True
-)
+        db.Integer,
+        db.ForeignKey("categories.id"),
+        nullable=True
+    )
 
     __table_args__ = (
         db.UniqueConstraint("name", "parent_id"),

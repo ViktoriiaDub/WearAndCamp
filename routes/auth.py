@@ -17,7 +17,9 @@ from flask_login import (
 
 from services.auth_service import (
     register_user,
-    authenticate_user
+    authenticate_user,
+    update_user_profile,
+    change_user_password
 )
 
 from models import db, Order, OrderItem, Product
@@ -77,21 +79,19 @@ def login():
         email = request.form.get("email", "")
         password = request.form.get("password", "")
 
-        user = authenticate_user(email, password)
+        user, error = authenticate_user(email, password)
 
-        if user:
-            login_user(user)
+        if user and login_user(user):
 
             flash("Ви успішно увійшли.", "success")
 
-            # Перенаправлення відповідно до ролі
             if user.role == "admin":
                 return redirect(url_for("admin.dashboard"))
 
             return redirect(url_for("auth.profile"))
 
         flash(
-            "Неправильна електронна адреса або пароль.",
+            error or "Вхід до облікового запису недоступний.",
             "danger"
         )
 
@@ -108,7 +108,6 @@ def profile():
     # Історія замовлень доступна покупцям
     if current_user.role == "customer":
 
-        # Отримання замовлень поточного користувача
         orders = Order.query.filter_by(
             user_id=current_user.id
         ).order_by(
@@ -118,7 +117,6 @@ def profile():
 
         for order in orders:
 
-            # Отримання позицій замовлення
             rows = db.session.query(
                 OrderItem, Product
             ).join(
@@ -151,6 +149,84 @@ def profile():
         "profile.html",
         orders_data=orders_data
     )
+
+
+# Редагування особистих даних
+@auth_bp.route("/profile/edit", methods=["GET", "POST"])
+@login_required
+def edit_profile():
+
+    username = current_user.username
+    email = current_user.email
+
+    if request.method == "POST":
+
+        username = request.form.get("username", "")
+        email = request.form.get("email", "")
+        current_password = request.form.get(
+            "current_password", ""
+        )
+
+        success, message = update_user_profile(
+            current_user,
+            username,
+            email,
+            current_password
+        )
+
+        flash(message, "success" if success else "danger")
+
+        if success:
+            return redirect(url_for("auth.profile"))
+
+    return render_template(
+        "edit_profile.html",
+        username=username,
+        email=email
+    )
+
+
+# Зміна пароля
+@auth_bp.route("/profile/password", methods=["GET", "POST"])
+@login_required
+def change_password():
+
+    if request.method == "POST":
+
+        current_password = request.form.get(
+            "current_password", ""
+        )
+
+        new_password = request.form.get(
+            "new_password", ""
+        )
+
+        confirm_password = request.form.get(
+            "confirm_password", ""
+        )
+
+        success, message = change_user_password(
+            current_user,
+            current_password,
+            new_password,
+            confirm_password
+        )
+
+        if success:
+
+            # Повторна авторизація після зміни пароля
+            logout_user()
+
+            flash(
+                "Пароль успішно змінено. Увійдіть повторно.",
+                "success"
+            )
+
+            return redirect(url_for("auth.login"))
+
+        flash(message, "danger")
+
+    return render_template("change_password.html")
 
 
 # Вихід з облікового запису

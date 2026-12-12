@@ -27,44 +27,59 @@
             <h2>Особисті дані</h2>
 
             <div class="profile-row">
-
                 <span>Ім'я користувача</span>
-
                 <strong>{{ current_user.username }}</strong>
-
             </div>
 
             <div class="profile-row">
-
                 <span>Електронна пошта</span>
-
                 <strong>{{ current_user.email }}</strong>
-
             </div>
 
             <div class="profile-row">
-
                 <span>Дата реєстрації</span>
-
                 <strong>
                     {{ current_user.created_at.strftime('%d.%m.%Y') }}
                 </strong>
-
             </div>
 
             <div class="profile-row">
-
                 <span>Тип облікового запису</span>
 
                 <strong>
-
                     {% if current_user.role == 'admin' %}
                         Адміністратор
                     {% else %}
                         Покупець
                     {% endif %}
-
                 </strong>
+            </div>
+
+            <div class="profile-row">
+                <span>Статус облікового запису</span>
+                <strong class="account-active-status">
+                    Активний
+                </strong>
+            </div>
+
+            <!-- Управління особистими даними -->
+            <div class="profile-actions">
+
+                <a href="{{ url_for('auth.edit_profile') }}"
+                   class="auth-button">
+
+                    <i class="bi bi-pencil-square"></i>
+                    Редагувати особисті дані
+
+                </a>
+
+                <a href="{{ url_for('auth.change_password') }}"
+                   class="account-outline-button">
+
+                    <i class="bi bi-shield-lock"></i>
+                    Змінити пароль
+
+                </a>
 
             </div>
 
@@ -137,7 +152,6 @@
 
                         <article class="order-card">
 
-                            <!-- Інформація про замовлення -->
                             <div class="order-header">
 
                                 <div>
@@ -215,7 +229,6 @@
 
                             </div>
 
-                            <!-- Загальна вартість -->
                             <div class="order-total">
 
                                 <span>Загальна вартість</span>

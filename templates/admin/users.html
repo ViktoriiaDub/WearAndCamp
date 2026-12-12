@@ -29,6 +29,7 @@
                     <th>Електронна пошта</th>
                     <th>Дата реєстрації</th>
                     <th>Роль</th>
+                    <th>Статус</th>
                     <th>Дії</th>
                 </tr>
             </thead>
@@ -49,6 +50,7 @@
                         {{ user.created_at.strftime('%d.%m.%Y') }}
                     </td>
 
+                    <!-- Роль користувача -->
                     <td>
 
                         {% if user.role == 'admin' %}
@@ -67,6 +69,26 @@
 
                     </td>
 
+                    <!-- Статус облікового запису -->
+                    <td>
+
+                        {% if user.is_blocked %}
+
+                            <span class="account-status account-blocked">
+                                Заблокований
+                            </span>
+
+                        {% else %}
+
+                            <span class="account-status account-active">
+                                Активний
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- Управління користувачем -->
                     <td>
 
                         {% if user.id == current_user.id %}
@@ -77,34 +99,81 @@
 
                         {% else %}
 
-                            <form method="POST"
-                                  class="role-form"
-                                  action="{{ url_for('admin.update_role', user_id=user.id) }}">
+                            <div class="user-management-actions">
 
-                                <input type="hidden"
-                                       name="csrf_token"
-                                       value="{{ csrf_token() }}">
+                                <!-- Зміна ролі -->
+                                <form method="POST"
+                                      class="role-form"
+                                      action="{{ url_for('admin.update_role', user_id=user.id) }}">
 
-                                <select name="role">
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
 
-                                    <option value="customer"
-                                        {% if user.role == 'customer' %}selected{% endif %}>
-                                        Покупець
-                                    </option>
+                                    <select name="role">
 
-                                    <option value="admin"
-                                        {% if user.role == 'admin' %}selected{% endif %}>
-                                        Адміністратор
-                                    </option>
+                                        <option value="customer"
+                                            {% if user.role == 'customer' %}selected{% endif %}>
+                                            Покупець
+                                        </option>
 
-                                </select>
+                                        <option value="admin"
+                                            {% if user.role == 'admin' %}selected{% endif %}>
+                                            Адміністратор
+                                        </option>
 
-                                <button type="submit"
-                                        class="admin-button">
-                                    Зберегти
-                                </button>
+                                    </select>
 
-                            </form>
+                                    <button type="submit"
+                                            class="admin-button">
+                                        Зберегти
+                                    </button>
+
+                                </form>
+
+                                <!-- Зміна статусу -->
+                                <form method="POST"
+                                      class="status-form"
+                                      action="{{ url_for('admin.update_status', user_id=user.id) }}">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    {% if user.is_blocked %}
+
+                                        <input type="hidden"
+                                               name="action"
+                                               value="unblock">
+
+                                        <button type="submit"
+                                                class="user-unblock-button">
+
+                                            <i class="bi bi-unlock"></i>
+                                            Розблокувати
+
+                                        </button>
+
+                                    {% else %}
+
+                                        <input type="hidden"
+                                               name="action"
+                                               value="block">
+
+                                        <button type="submit"
+                                                class="user-block-button"
+                                                onclick="return confirm('Заблокувати цього користувача?')">
+
+                                            <i class="bi bi-lock"></i>
+                                            Заблокувати
+
+                                        </button>
+
+                                    {% endif %}
+
+                                </form>
+
+                            </div>
 
                         {% endif %}
 

@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block title %}Редагування профілю | Wear & Camp{% endblock %}
+
+{% block content %}
+
+<section class="account-settings-section">
+
+    <div class="account-settings-card">
+
+        <a href="{{ url_for('auth.profile') }}"
+           class="back-link">
+            ← Особистий кабінет
+        </a>
+
+        <i class="bi bi-person-gear profile-icon"></i>
+
+        <h1>Редагування профілю</h1>
+
+        <p class="account-settings-description">
+            Оновіть свої особисті дані.
+        </p>
+
+        <form method="POST" class="account-settings-form">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="account-form-group">
+
+                <label for="username">
+                    Ім'я користувача
+                </label>
+
+                <input type="text"
+                       id="username"
+                       name="username"
+                       value="{{ username }}"
+                       minlength="3"
+                       maxlength="80"
+                       autocomplete="username"
+                       required>
+
+            </div>
+
+            <div class="account-form-group">
+
+                <label for="email">
+                    Електронна пошта
+                </label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       value="{{ email }}"
+                       maxlength="120"
+                       autocomplete="email"
+                       required>
+
+            </div>
+
+            <div class="account-form-group">
+
+                <label for="current_password">
+                    Поточний пароль
+                </label>
+
+                <input type="password"
+                       id="current_password"
+                       name="current_password"
+                       autocomplete="current-password"
+                       required>
+
+                <small>
+                    Підтвердьте пароль для збереження змін.
+                </small>
+
+            </div>
+
+            <button type="submit" class="auth-button">
+                Зберегти зміни
+            </button>
+
+            <a href="{{ url_for('auth.profile') }}"
+               class="account-cancel-link">
+                Скасувати
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}{{ product.name }} | Wear & Camp{% endblock %}
@@ -141,6 +142,94 @@
         </div>
 
     </div>
+
+    <!-- Рекомендації на основі машинного навчання -->
+    {% if recommendations %}
+
+        <section class="recommendations-section">
+
+            <h2>Схожі товари</h2>
+
+            <p class="recommendations-description">
+                Спорядження, яке також може вас зацікавити.
+            </p>
+
+            <div class="recommendations-grid">
+
+                {% for item in recommendations %}
+
+                    {% with product = item.product %}
+
+                        <article class="product-card">
+
+                            <div class="product-image">
+
+                                {% if product_image_exists(product.image) %}
+
+                                    <img src="{{ url_for('static', filename=product.image) }}"
+                                         alt="{{ product.name }}">
+
+                                {% else %}
+
+                                    <div class="product-placeholder">
+                                        <i data-lucide="package"></i>
+                                        <span>Фото товару</span>
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="product-info">
+
+                                <h3>
+
+                                    <a href="{{ url_for('catalog.product_detail', product_id=product.id) }}"
+                                       class="product-title-link stretched-link">
+
+                                        {{ product.name }}
+
+                                    </a>
+
+                                </h3>
+
+                                {% if product.stock > 0 %}
+
+                                    <span class="stock-status in-stock">
+                                        В наявності
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="stock-status out-of-stock">
+                                        Немає в наявності
+                                    </span>
+
+                                {% endif %}
+
+                                <div class="product-bottom">
+
+                                    <span class="product-price">
+                                        {{ "%.2f"|format(product.price) }} ₴
+                                    </span>
+
+                                    {% include "components/add_to_cart.html" %}
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endwith %}
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
 
 </section>
 

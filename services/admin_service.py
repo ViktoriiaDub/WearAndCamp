@@ -29,6 +29,36 @@ def change_user_role(user_id, new_role, admin_id):
     return True, "Роль користувача успішно змінено."
 
 
+# Блокування та розблокування користувача
+def change_user_status(user_id, action, admin_id):
+
+    user = db.session.get(User, user_id)
+
+    if user is None:
+        return False, "Користувача не знайдено."
+
+    # Адміністратор не може заблокувати себе
+    if user.id == admin_id:
+        return False, "Ви не можете заблокувати власний обліковий запис."
+
+    if action not in ("block", "unblock"):
+        return False, "Некоректна операція."
+
+    user.is_blocked = action == "block"
+
+    try:
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        return False, "Не вдалося змінити статус користувача."
+
+    if user.is_blocked:
+        return True, "Користувача успішно заблоковано."
+
+    return True, "Користувача успішно розблоковано."
+
+
 # Отримання всіх товарів
 def get_all_products():
     return Product.query.order_by(Product.id).all()
