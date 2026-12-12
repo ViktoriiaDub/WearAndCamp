@@ -20,6 +20,8 @@ from services.auth_service import (
     authenticate_user
 )
 
+from models import db, Order, OrderItem, Product
+
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -101,7 +103,54 @@ def login():
 @login_required
 def profile():
 
-    return render_template("profile.html")
+    orders_data = []
+
+    # Історія замовлень доступна покупцям
+    if current_user.role == "customer":
+
+        # Отримання замовлень поточного користувача
+        orders = Order.query.filter_by(
+            user_id=current_user.id
+        ).order_by(
+            Order.created_at.desc(),
+            Order.id.desc()
+        ).all()
+
+        for order in orders:
+
+            # Отримання позицій замовлення
+            rows = db.session.query(
+                OrderItem, Product
+            ).join(
+                Product,
+                OrderItem.product_id == Product.id
+            ).filter(
+                OrderItem.order_id == order.id
+            ).all()
+
+            items = []
+
+            for order_item, product in rows:
+
+                items.append({
+                    "product": product,
+                    "quantity": order_item.quantity,
+                    "unit_price": order_item.unit_price,
+                    "subtotal": (
+                        order_item.unit_price
+                        * order_item.quantity
+                    )
+                })
+
+            orders_data.append({
+                "order": order,
+                "items": items
+            })
+
+    return render_template(
+        "profile.html",
+        orders_data=orders_data
+    )
 
 
 # Вихід з облікового запису

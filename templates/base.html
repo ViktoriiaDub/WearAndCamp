@@ -118,14 +118,26 @@
 
                 {% endif %}
 
-                <!-- Кошик доступний у навігації покупця та гостя -->
+                <!-- Кошик покупця та гостя -->
                 {% if not current_user.is_authenticated or current_user.role != 'admin' %}
 
                     <button type="button"
+                            class="nav-cart-button"
                             aria-label="Кошик"
-                            disabled>
+                            title="Кошик"
+                            onclick="window.location.href='{{ url_for('cart.index') }}'">
 
                         <i class="bi bi-bag"></i>
+
+                        <!-- Лічильник товарів -->
+                        <span class="cart-count"
+                              id="cart-count"
+                              aria-live="polite"
+                              {% if cart_count == 0 %}hidden{% endif %}>
+
+                            {{ cart_count }}
+
+                        </span>
 
                     </button>
 
@@ -140,30 +152,26 @@
     <!-- Системні повідомлення -->
     {% with messages = get_flashed_messages(with_categories=true) %}
 
-        {% if messages %}
+        <div class="flash-container" id="flash-container">
 
-            <div class="flash-container">
+            {% for category, message in messages %}
 
-                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show"
+                     role="alert">
 
-                    <div class="alert alert-{{ category }} alert-dismissible fade show"
-                         role="alert">
+                    {{ message }}
 
-                        {{ message }}
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Закрити">
+                    </button>
 
-                        <button type="button"
-                                class="btn-close"
-                                data-bs-dismiss="alert"
-                                aria-label="Закрити">
-                        </button>
+                </div>
 
-                    </div>
+            {% endfor %}
 
-                {% endfor %}
-
-            </div>
-
-        {% endif %}
+        </div>
 
     {% endwith %}
 

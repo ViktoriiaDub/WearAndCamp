@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}{{ product.name }} | Wear & Camp{% endblock %}
@@ -7,7 +6,6 @@
 
 <section class="product-detail-section">
 
-    <!-- Повернення до повного каталогу -->
     <a href="{{ url_for('catalog.catalog_page') }}"
        class="back-link">
         ← Повернутися до каталогу
@@ -39,7 +37,6 @@
 
             <h1>{{ product.name }}</h1>
 
-            <!-- Наявність товару -->
             {% if product.stock > 0 %}
 
                 <span class="stock-status in-stock">
@@ -54,25 +51,21 @@
 
             {% endif %}
 
-            <!-- Ціна -->
             <p class="detail-price">
                 {{ "%.2f"|format(product.price) }} ₴
             </p>
 
-            <!-- Опис товару -->
             <p class="detail-description">
                 {{ product.description }}
             </p>
 
-            <!-- Кнопка додавання до кошика -->
-            <button class="detail-cart-button"
-                    type="button"
-                    disabled>
+            <!-- Додавання до кошика -->
+            {% with cart_button_class = 'detail-cart-button',
+                    show_cart_text = true %}
 
-                <i class="bi bi-bag"></i>
-                Додати до кошика
+                {% include "components/add_to_cart.html" %}
 
-            </button>
+            {% endwith %}
 
             <!-- Характеристики товару -->
             {% if product.attributes %}

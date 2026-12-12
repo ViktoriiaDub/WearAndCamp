@@ -75,7 +75,6 @@
 
             {% if current_user.role == 'admin' %}
 
-                <!-- Кабінет адміністратора -->
                 <h2>Управління магазином</h2>
 
                 <p>
@@ -93,12 +92,21 @@
 
             {% else %}
 
-                <!-- Кабінет покупця -->
+                <i class="bi bi-bag-check profile-icon"></i>
+
                 <h2>Мої покупки</h2>
 
+                <div class="profile-row">
+
+                    <span>Кількість замовлень</span>
+
+                    <strong>{{ orders_data|length }}</strong>
+
+                </div>
+
                 <p>
-                    Тут відображатимуться ваші замовлення
-                    та персональні рекомендації.
+                    Переглядайте історію своїх покупок
+                    та знаходьте спорядження для нових подорожей.
                 </p>
 
                 <a href="{{ url_for('catalog.catalog_page') }}"
@@ -113,6 +121,144 @@
         </div>
 
     </div>
+
+    <!-- Історія замовлень покупця -->
+    {% if current_user.role == 'customer' %}
+
+        <section class="orders-section">
+
+            <h2>Історія замовлень</h2>
+
+            {% if orders_data %}
+
+                <div class="orders-list">
+
+                    {% for entry in orders_data %}
+
+                        <article class="order-card">
+
+                            <!-- Інформація про замовлення -->
+                            <div class="order-header">
+
+                                <div>
+
+                                    <h3>
+                                        Замовлення №{{ entry.order.id }}
+                                    </h3>
+
+                                    <p class="order-date">
+                                        {{ entry.order.created_at.strftime('%d.%m.%Y') }}
+                                    </p>
+
+                                </div>
+
+                                <span class="order-status">
+
+                                    {% if entry.order.status == 'new' %}
+                                        Нове
+                                    {% elif entry.order.status == 'completed' %}
+                                        Виконано
+                                    {% elif entry.order.status == 'cancelled' %}
+                                        Скасовано
+                                    {% else %}
+                                        {{ entry.order.status }}
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+                            <!-- Товари в замовленні -->
+                            <div class="order-items">
+
+                                {% for item in entry["items"] %}
+
+                                    <div class="order-product">
+
+                                        <div class="order-product-image">
+
+                                            {% if item.product.image and product_image_exists(item.product.image) %}
+
+                                                <img src="{{ url_for('static', filename=item.product.image) }}"
+                                                     alt="{{ item.product.name }}">
+
+                                            {% else %}
+
+                                                <i class="bi bi-box-seam"></i>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                        <div class="order-product-info">
+
+                                            <h4>
+                                                {{ item.product.name }}
+                                            </h4>
+
+                                            <p>
+                                                {{ "%.2f"|format(item.unit_price) }} ₴
+                                                × {{ item.quantity }} шт.
+                                            </p>
+
+                                        </div>
+
+                                        <strong class="order-product-price">
+
+                                            {{ "%.2f"|format(item.subtotal) }} ₴
+
+                                        </strong>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                            <!-- Загальна вартість -->
+                            <div class="order-total">
+
+                                <span>Загальна вартість</span>
+
+                                <strong>
+                                    {{ "%.2f"|format(entry.order.total_price) }} ₴
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="orders-empty">
+
+                    <i class="bi bi-bag"></i>
+
+                    <h3>У вас ще немає замовлень</h3>
+
+                    <p>
+                        Ваші майбутні покупки
+                        відображатимуться тут.
+                    </p>
+
+                    <a href="{{ url_for('catalog.catalog_page') }}"
+                       class="auth-button">
+
+                        Перейти до каталогу
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    {% endif %}
 
     <!-- Вихід з облікового запису -->
     <form method="POST"

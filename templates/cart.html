@@ -1,0 +1,206 @@
+
+{% extends "base.html" %}
+
+{% block title %}Кошик | Wear & Camp{% endblock %}
+
+{% block content %}
+
+<section class="cart-section">
+
+    <a href="{{ url_for('catalog.catalog_page') }}"
+       class="back-link">
+        ← Продовжити покупки
+    </a>
+
+    <h1>Кошик</h1>
+
+    {% if items %}
+
+        <div class="cart-layout">
+
+            <div class="cart-items">
+
+                {% for item in items %}
+
+                    <article class="cart-item">
+
+                        <div class="cart-image">
+
+                            {% if item.product.image and product_image_exists(item.product.image) %}
+
+                                <img src="{{ url_for('static', filename=item.product.image) }}"
+                                     alt="{{ item.product.name }}">
+
+                            {% else %}
+
+                                <i class="bi bi-box-seam"></i>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="cart-info">
+
+                            <h2>{{ item.product.name }}</h2>
+
+                            <p>
+                                {{ "%.2f"|format(item.product.price) }} ₴
+                            </p>
+
+                            {% if not item.available %}
+
+                                <p class="cart-warning">
+                                    Товар або вибрана кількість недоступні.
+                                </p>
+
+                            {% endif %}
+
+                            <form method="POST"
+                                  class="cart-quantity"
+                                  action="{{ url_for('cart.update', item_id=item.cart_item.id) }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <button type="submit"
+                                        name="quantity"
+                                        value="{{ item.cart_item.quantity - 1 }}"
+                                        class="quantity-button"
+                                        aria-label="Зменшити кількість"
+                                        {% if item.cart_item.quantity <= 1 or not item.product.is_active or item.cart_item.quantity - 1 > item.product.stock %}
+                                            disabled
+                                        {% endif %}>
+
+                                    <i class="bi bi-dash-lg"></i>
+
+                                </button>
+
+                                <span class="quantity-value">
+
+                                    {{ item.cart_item.quantity }}
+
+                                </span>
+
+                                <button type="submit"
+                                        name="quantity"
+                                        value="{{ item.cart_item.quantity + 1 }}"
+                                        class="quantity-button"
+                                        aria-label="Збільшити кількість"
+                                        {% if item.cart_item.quantity >= item.product.stock or not item.product.is_active %}
+                                            disabled
+                                        {% endif %}>
+
+                                    <i class="bi bi-plus-lg"></i>
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                        <div class="cart-item-actions">
+
+                            <strong>
+                                {{ "%.2f"|format(item.subtotal) }} ₴
+                            </strong>
+
+                            <form method="POST"
+                                  action="{{ url_for('cart.remove', item_id=item.cart_item.id) }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <button type="submit"
+                                        class="cart-remove-button"
+                                        aria-label="Видалити товар">
+
+                                    <i class="bi bi-trash"></i>
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+            <aside class="cart-summary">
+
+                <h2>Ваше замовлення</h2>
+
+                <div class="cart-total">
+
+                    <span>Загальна вартість</span>
+
+                    <strong>
+                        {{ "%.2f"|format(total) }} ₴
+                    </strong>
+
+                </div>
+
+                <!-- Оформлення замовлення -->
+                <form method="POST"
+                      action="{{ url_for('cart.checkout') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit"
+                            class="auth-button"
+                            {% if not can_checkout %}disabled{% endif %}>
+
+                        Оформити замовлення
+
+                    </button>
+
+                </form>
+
+                <p class="checkout-note">
+                    Демонстраційне замовлення без онлайн-оплати.
+                </p>
+
+                {% if not can_checkout %}
+
+                    <p class="cart-warning">
+                        Перевірте наявність товарів перед оформленням.
+                    </p>
+
+                {% endif %}
+
+            </aside>
+
+        </div>
+
+    {% else %}
+
+        <div class="cart-empty">
+
+            <i class="bi bi-bag"></i>
+
+            <h2>Ваш кошик порожній</h2>
+
+            <p>
+                Додайте товари для своєї наступної подорожі.
+            </p>
+
+            <a href="{{ url_for('catalog.catalog_page') }}"
+               class="auth-button">
+
+                Перейти до каталогу
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

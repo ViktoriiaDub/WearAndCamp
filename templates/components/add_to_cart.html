@@ -1,0 +1,28 @@
+{% if not current_user.is_authenticated or current_user.role != 'admin' %}
+
+    <form method="POST"
+          action="{{ url_for('cart.add', product_id=product.id) }}"
+          class="add-to-cart-form">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <input type="hidden" name="quantity" value="1">
+
+        <button type="submit"
+                class="{{ cart_button_class | default('add-to-cart') }}"
+                aria-label="Додати до кошика"
+                {% if product.stock <= 0 %}disabled{% endif %}>
+
+            <i class="bi bi-bag"></i>
+
+            {% if show_cart_text | default(false) %}
+                Додати до кошика
+            {% endif %}
+
+        </button>
+
+    </form>
+
+{% endif %}

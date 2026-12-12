@@ -271,14 +271,7 @@
                             {{ "%.2f"|format(product.price) }} ₴
                         </span>
 
-                        <button type="button"
-                                class="add-to-cart"
-                                aria-label="Додати до кошика"
-                                disabled>
-
-                            <i class="bi bi-bag"></i>
-
-                        </button>
+                        {% include "components/add_to_cart.html" %}
 
                     </div>
 
