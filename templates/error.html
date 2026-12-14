@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Помилка {{ code }} | Wear & Camp{% endblock %}
+
+{% block content %}
+
+<section class="error-page">
+
+    <div class="error-card">
+
+        <i class="bi {{ error_icon }} error-icon"></i>
+
+        <div class="error-code">{{ code }}</div>
+
+        <h1>{{ error_title }}</h1>
+
+        <p>{{ error_message }}</p>
+
+        <a href="{{ url_for('catalog.index') }}"
+           class="error-button">
+            На головну
+        </a>
+
+        <a href="{{ url_for('catalog.catalog_page') }}"
+           class="error-catalog-link">
+            Перейти до каталогу
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

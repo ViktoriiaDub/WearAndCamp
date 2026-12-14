@@ -13,8 +13,12 @@
     <!-- Налаштування PWA -->
     <meta name="theme-color" content="#192715">
 
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Wear & Camp">
+
     <link rel="manifest"
-          href="{{ url_for('static', filename='manifest.json') }}">
+          href="{{ url_for('static', filename='manifest.json') }}"
+          crossorigin="use-credentials">
 
     <link rel="icon"
           type="image/png"

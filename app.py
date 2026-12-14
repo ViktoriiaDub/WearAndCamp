@@ -3,6 +3,8 @@ from flask import Flask, render_template, send_from_directory
 from flask_login import LoginManager, logout_user
 from flask_wtf.csrf import CSRFProtect
 
+from werkzeug.middleware.proxy_fix import ProxyFix
+
 from models import db, User
 
 from sqlalchemy import event
@@ -35,6 +37,19 @@ def enable_foreign_keys(connection, connection_record):
 app = Flask(__name__)
 
 
+# Режим роботи через HTTPS
+https_mode = os.environ.get("HTTPS_MODE", "0") == "1"
+
+
+# Підтримка довіреного зворотного проксі
+if https_mode:
+
+    app.wsgi_app = ProxyFix(
+        app.wsgi_app,
+        x_proto=1
+    )
+
+
 # Конфігурація бази даних
 app.config["SQLALCHEMY_DATABASE_URI"] = (
     "sqlite:///wearandcamp.db"
@@ -65,8 +80,15 @@ if not secret_key:
 
 app.config["SECRET_KEY"] = secret_key
 
+
+# Налаштування безпеки cookies
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = https_mode
+
+app.config["REMEMBER_COOKIE_HTTPONLY"] = True
+app.config["REMEMBER_COOKIE_SAMESITE"] = "Lax"
+app.config["REMEMBER_COOKIE_SECURE"] = https_mode
 
 
 # Ініціалізація бази даних
@@ -165,7 +187,42 @@ def service_worker():
 
     return response
 
+# Обробка помилки доступу
+@app.errorhandler(403)
+def forbidden(error):
 
+    return render_template(
+        "error.html",
+        code=403,
+        error_icon="bi-shield-lock",
+        error_title="Доступ заборонено",
+        error_message=(
+            "Ви не маєте необхідних прав "
+            "для перегляду цієї сторінки."
+        )
+    ), 403
+
+
+# Обробка помилки відсутності сторінки
+@app.errorhandler(404)
+def page_not_found(error):
+
+    return render_template(
+        "error.html",
+        code=404,
+        error_icon="bi-compass",
+        error_title="Сторінку не знайдено",
+        error_message=(
+            "Можливо, сторінку було видалено "
+            "або ви перейшли за неправильною адресою."
+        )
+    ), 404
+    
 # Запуск локального сервера
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=False)
+
+    app.run(
+        host="127.0.0.1" if https_mode else "0.0.0.0",
+        port=5000,
+        debug=False
+    )

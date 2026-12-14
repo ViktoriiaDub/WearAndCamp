@@ -6,9 +6,14 @@ from sklearn.neighbors import NearestNeighbors
 import numpy as np
 
 
+# Ваги критеріїв
+TEXT_WEIGHT = 0.50
+ATTRIBUTE_WEIGHT = 0.35
+CATEGORY_WEIGHT = 0.15
+
+
 # ПІДГОТОВКА ДАНИХ
 
-# Отримання товарів для рекомендаційної системи
 def get_recommendation_products():
 
     return Product.query.filter_by(
@@ -16,47 +21,66 @@ def get_recommendation_products():
     ).order_by(Product.id).all()
 
 
-# Формування текстового опису товару
+# Отримання основної категорії
+def get_root_category_id(product):
+
+    category = db.session.get(
+        Category, product.category_id
+    )
+
+    if category is None:
+        return None
+
+    return category.parent_id or category.id
+
+
+# Формування текстового представлення
 def build_product_text(product):
 
-    category = Category.query.get(
-        product.category_id
+    category = db.session.get(
+        Category, product.category_id
     )
 
     category_name = ""
     parent_name = ""
 
-    # Отримання назви категорії та підкатегорії
     if category:
 
         category_name = category.name
 
         if category.parent_id:
 
-            parent = Category.query.get(
-                category.parent_id
+            parent = db.session.get(
+                Category, category.parent_id
             )
 
             if parent:
                 parent_name = parent.name
 
-    # Перетворення характеристик на текст
     attributes_text = []
 
     for key, value in (product.attributes or {}).items():
 
-        if isinstance(value, list):
-            value = " ".join(map(str, value))
+        values = value if isinstance(value, list) else [value]
 
-        attributes_text.append(
-            f"{key} {value}"
-        )
+        for item in values:
 
-    # Формування тексту з урахуванням важливості ознак
+            normalized = str(item).lower().strip()
+            normalized = normalized.replace(" ", "_")
+            normalized = normalized.replace("-", "minus_")
+            normalized = normalized.replace(".", "_")
+
+            attributes_text.append(
+                f"{key}_{normalized}"
+            )
+
+    root_id = get_root_category_id(product)
+
     text_parts = [
-        product.name,
-        (parent_name + " ") * 3,
-        (category_name + " ") * 3,
+        (f"category_{root_id} ") * 3,
+        (f"subcategory_{product.category_id} ") * 3,
+        parent_name,
+        category_name,
         product.description,
         ((product.features or "") + " ") * 2,
         (" ".join(attributes_text) + " ") * 3
@@ -65,7 +89,6 @@ def build_product_text(product):
     return " ".join(text_parts).lower()
 
 
-# Формування набору даних
 def prepare_product_data():
 
     products = get_recommendation_products()
@@ -77,43 +100,144 @@ def prepare_product_data():
 
     return products, product_texts
 
+
 # ВЕКТОРИЗАЦІЯ TF-IDF
 
-# Перетворення текстових описів на числові вектори
 def build_tfidf_matrix():
 
     products, product_texts = prepare_product_data()
 
-    # Перевірка наявності товарів
     if not products:
         return products, None, None
 
-    # Створення TF-IDF векторизатора
     vectorizer = TfidfVectorizer(
         lowercase=True,
         ngram_range=(1, 2),
         token_pattern=r"(?u)\b\w+\b"
     )
 
-    # Формування словника та числової матриці
-    tfidf_matrix = vectorizer.fit_transform(
-        product_texts
+    matrix = vectorizer.fit_transform(product_texts)
+
+    return products, vectorizer, matrix
+
+
+# ПОРІВНЯННЯ ХАРАКТЕРИСТИК
+
+def compare_attribute_values(first, second):
+
+    # Логічні значення
+    if isinstance(first, bool) or isinstance(second, bool):
+
+        return float(
+            type(first) == type(second)
+            and first == second
+        )
+
+    # Числові значення
+    if (
+        isinstance(first, (int, float))
+        and isinstance(second, (int, float))
+    ):
+
+        difference = abs(first - second)
+
+        maximum = max(
+            abs(first),
+            abs(second),
+            1
+        )
+
+        return max(
+            0.0,
+            1 - difference / maximum
+        )
+
+    # Списки значень
+    if isinstance(first, list) and isinstance(second, list):
+
+        first_set = set(map(str, first))
+        second_set = set(map(str, second))
+
+        union = first_set | second_set
+
+        if not union:
+            return 0.0
+
+        intersection = first_set & second_set
+
+        return len(intersection) / len(union)
+
+    # Текстові значення
+    return float(
+        str(first).strip().lower()
+        == str(second).strip().lower()
     )
 
-    return products, vectorizer, tfidf_matrix
+
+# Подібність характеристик двох товарів
+def calculate_attribute_similarity(first, second):
+
+    first_attributes = first.attributes or {}
+    second_attributes = second.attributes or {}
+
+    common_keys = (
+        first_attributes.keys()
+        & second_attributes.keys()
+    )
+
+    # Розміри не визначають тип товару
+    common_keys = common_keys - {"sizes", "size"}
+
+    if not common_keys:
+        return 0.0
+
+    scores = []
+
+    for key in common_keys:
+
+        score = compare_attribute_values(
+            first_attributes[key],
+            second_attributes[key]
+        )
+
+        scores.append(score)
+
+    return sum(scores) / len(scores)
 
 
-# ПОШУК СХОЖИХ ТОВАРІВ 
+# Підсумковий коефіцієнт подібності
+def calculate_combined_similarity(
+    first,
+    second,
+    text_similarity
+):
+
+    attribute_similarity = (
+        calculate_attribute_similarity(first, second)
+    )
+
+    category_similarity = float(
+        first.category_id == second.category_id
+    )
+
+    similarity = (
+        TEXT_WEIGHT * text_similarity
+        + ATTRIBUTE_WEIGHT * attribute_similarity
+        + CATEGORY_WEIGHT * category_similarity
+    )
+
+    return max(0.0, min(1.0, similarity))
+
+
+# ПОШУК СХОЖИХ ТОВАРІВ
 
 def get_similar_products(product_id, limit=4):
 
-    # Отримання товарів та матриці TF-IDF
     products, vectorizer, matrix = build_tfidf_matrix()
 
     if len(products) < 2 or limit <= 0:
         return []
 
-    # Пошук індексу вибраного товару
     product_index = next(
         (
             index
@@ -126,25 +250,36 @@ def get_similar_products(product_id, limit=4):
     if product_index is None:
         return []
 
-    # Створення моделі найближчих сусідів
+    selected_product = products[product_index]
+
+    root_category_id = get_root_category_id(
+        selected_product
+    )
+
+    candidate_indices = [
+        index
+        for index, product in enumerate(products)
+        if product.id != product_id
+        and product.stock > 0
+        and get_root_category_id(product) == root_category_id
+    ]
+
+    if not candidate_indices:
+        return []
+
+    candidate_matrix = matrix[candidate_indices]
+
     model = NearestNeighbors(
         metric="cosine",
         algorithm="brute"
     )
 
-    # Підготовка моделі
-    model.fit(matrix)
+    model.fit(candidate_matrix)
 
-    # Визначення кількості сусідів
-    neighbors_count = min(
-        limit + 1,
-        len(products)
-    )
-
-    # Пошук найближчих товарів
+    # Пошук усіх кандидатів для повторного ранжування
     distances, indices = model.kneighbors(
         matrix[product_index],
-        n_neighbors=neighbors_count
+        n_neighbors=len(candidate_indices)
     )
 
     recommendations = []
@@ -154,30 +289,40 @@ def get_similar_products(product_id, limit=4):
         indices[0]
     ):
 
-        # Виключення самого вибраного товару
-        if index == product_index:
-            continue
+        product = products[candidate_indices[index]]
 
-        # Обчислення коефіцієнта схожості
-        similarity = max(
+        text_similarity = max(
             0.0,
             min(1.0, 1 - float(distance))
         )
 
+        similarity = calculate_combined_similarity(
+            selected_product,
+            product,
+            text_similarity
+        )
+
+        if similarity <= 0:
+            continue
+
         recommendations.append({
-            "product": products[index],
+            "product": product,
             "similarity": similarity
         })
+
+    # Сортування за підсумковою подібністю
+    recommendations.sort(
+        key=lambda item: item["similarity"],
+        reverse=True
+    )
 
     return recommendations[:limit]
 
 
-# ІСТОРІЯ ПЕРЕГЛЯДІВ КОРСТУВАЧА
+# ІСТОРІЯ ПЕРЕГЛЯДІВ
 
-# Збереження перегляду товару
 def record_product_view(user_id, product_id):
 
-    # Перевірка, чи користувач уже переглядав товар
     existing_view = ViewHistory.query.filter_by(
         user_id=user_id,
         product_id=product_id
@@ -185,12 +330,12 @@ def record_product_view(user_id, product_id):
 
     if existing_view:
 
-        # Оновлення часу останнього перегляду
-        existing_view.viewed_at = datetime.now(timezone.utc)
+        existing_view.viewed_at = datetime.now(
+            timezone.utc
+        )
 
     else:
 
-        # Створення нового запису
         new_view = ViewHistory(
             user_id=user_id,
             product_id=product_id,
@@ -199,17 +344,16 @@ def record_product_view(user_id, product_id):
 
         db.session.add(new_view)
 
-    # Збереження змін у базі даних
     db.session.commit()
 
 
-# Отримання останніх переглянутих товарів
 def get_user_view_history(user_id, limit=10):
 
     return ViewHistory.query.filter_by(
         user_id=user_id
     ).order_by(
-        ViewHistory.viewed_at.desc()
+        ViewHistory.viewed_at.desc(),
+        ViewHistory.id.desc()
     ).limit(limit).all()
 
 
@@ -220,29 +364,24 @@ def get_personal_recommendations(user_id, limit=4):
     if limit <= 0:
         return []
 
-    # Отримання останніх переглядів покупця
     history = get_user_view_history(
         user_id,
         limit=10
     )
 
-    # Якщо історія порожня, рекомендації не формуються
     if not history:
         return []
 
-    # Отримання товарів та матриці TF-IDF
     products, vectorizer, matrix = build_tfidf_matrix()
 
     if not products:
         return []
 
-    # Ідентифікатори останніх переглянутих товарів
-    recent_ids = {
-        item.product_id
-        for item in history
+    product_indices = {
+        product.id: index
+        for index, product in enumerate(products)
     }
 
-    # Ідентифікатори всіх переглянутих товарів
     viewed_ids = {
         item.product_id
         for item in ViewHistory.query.filter_by(
@@ -250,35 +389,60 @@ def get_personal_recommendations(user_id, limit=4):
         ).all()
     }
 
-    # Пошук індексів останніх переглянутих товарів
-    viewed_indices = [
-        index
-        for index, product in enumerate(products)
-        if product.id in recent_ids
-    ]
+    viewed_indices = []
+    weights = []
+    preferred_categories = set()
 
-    # Перевірка наявності активних переглянутих товарів
+    # Врахування порядку переглядів
+    for position, item in enumerate(history):
+
+        if item.product_id not in product_indices:
+            continue
+
+        index = product_indices[item.product_id]
+
+        viewed_indices.append(index)
+
+        weights.append(1 / (position + 1))
+
+        preferred_categories.add(
+            get_root_category_id(products[index])
+        )
+
     if not viewed_indices:
         return []
 
-    # Формування числового профілю інтересів покупця
-    user_profile = matrix[viewed_indices].mean(axis=0)
+    # Зважений текстовий профіль користувача
+    user_profile = np.average(
+        matrix[viewed_indices].toarray(),
+        axis=0,
+        weights=weights
+    ).reshape(1, -1)
 
-    # Перетворення профілю на двовимірний масив
-    user_profile = np.asarray(user_profile).reshape(1, -1)
+    candidate_indices = [
+        index
+        for index, product in enumerate(products)
+        if product.id not in viewed_ids
+        and product.stock > 0
+        and get_root_category_id(product)
+        in preferred_categories
+    ]
 
-    # Створення моделі найближчих сусідів
+    if not candidate_indices:
+        return []
+
+    candidate_matrix = matrix[candidate_indices]
+
     model = NearestNeighbors(
         metric="cosine",
         algorithm="brute"
     )
 
-    model.fit(matrix)
+    model.fit(candidate_matrix)
 
-    # Пошук товарів, найближчих до профілю покупця
     distances, indices = model.kneighbors(
         user_profile,
-        n_neighbors=len(products)
+        n_neighbors=len(candidate_indices)
     )
 
     recommendations = []
@@ -288,33 +452,76 @@ def get_personal_recommendations(user_id, limit=4):
         indices[0]
     ):
 
-        product = products[index]
+        product = products[candidate_indices[index]]
 
-        # Виключення вже переглянутих товарів
-        if product.id in viewed_ids:
-            continue
-
-        # Виключення товарів, яких немає в наявності
-        if product.stock <= 0:
-            continue
-
-        # Обчислення коефіцієнта схожості
-        similarity = max(
+        text_similarity = max(
             0.0,
             min(1.0, 1 - float(distance))
         )
 
-        # Виключення товарів без спільних ознак
+        attribute_scores = []
+        category_scores = []
+
+        # Порівняння з історією переглядів
+        for viewed_index in viewed_indices:
+
+            viewed_product = products[viewed_index]
+
+            same_root = (
+                get_root_category_id(product)
+                == get_root_category_id(viewed_product)
+            )
+
+            if same_root:
+
+                attribute_scores.append(
+                    calculate_attribute_similarity(
+                        product,
+                        viewed_product
+                    )
+                )
+
+            else:
+
+                attribute_scores.append(0.0)
+
+            category_scores.append(
+                float(
+                    product.category_id
+                    == viewed_product.category_id
+                )
+            )
+
+        attribute_similarity = np.average(
+            attribute_scores,
+            weights=weights
+        )
+
+        category_similarity = np.average(
+            category_scores,
+            weights=weights
+        )
+
+        similarity = float(
+            TEXT_WEIGHT * text_similarity
+            + ATTRIBUTE_WEIGHT * attribute_similarity
+            + CATEGORY_WEIGHT * category_similarity
+        )
+
         if similarity <= 0:
             continue
 
         recommendations.append({
             "product": product,
-            "similarity": similarity
+            "similarity": max(
+                0.0,
+                min(1.0, similarity)
+            )
         })
 
-        # Обмеження кількості рекомендацій
-        if len(recommendations) >= limit:
-            break
+    recommendations.sort(
+        key=lambda item: item["similarity"],
+        reverse=True
+    )
 
-    return recommendations
+    return recommendations[:limit]

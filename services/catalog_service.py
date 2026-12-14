@@ -7,7 +7,6 @@ from flask import current_app
 # Отримання секцій каталогу для головної сторінки
 def get_catalog_sections():
 
-    # Отримання основних категорій
     categories = Category.query.filter_by(
         parent_id=None
     ).order_by(Category.id).all()
@@ -16,24 +15,20 @@ def get_catalog_sections():
 
     for category in categories:
 
-        # Отримання підкатегорій
         subcategories = Category.query.filter_by(
             parent_id=category.id
         ).all()
 
-        # Формування списку ідентифікаторів категорій
         category_ids = [category.id]
 
         for subcategory in subcategories:
             category_ids.append(subcategory.id)
 
-        # Отримання чотирьох активних товарів
         products = Product.query.filter(
             Product.category_id.in_(category_ids),
             Product.is_active == True
         ).order_by(Product.id).limit(4).all()
 
-        # Формування секції каталогу
         catalog_sections.append({
             "category": category,
             "subcategories": subcategories,
@@ -41,6 +36,8 @@ def get_catalog_sections():
         })
 
     return catalog_sections
+
+
 # Перевірка наявності фотографії товару
 def product_image_exists(image):
 
@@ -50,6 +47,8 @@ def product_image_exists(image):
     path = Path(current_app.static_folder) / image
 
     return path.is_file()
+
+
 # Отримання окремого активного товару за його ID
 def get_product(product_id):
 
@@ -57,9 +56,11 @@ def get_product(product_id):
         id=product_id,
         is_active=True
     ).first()
-    
+
+
 # Отримання основних категорій
 def get_categories():
+
     return Category.query.filter_by(
         parent_id=None
     ).order_by(Category.id).all()
@@ -67,6 +68,7 @@ def get_categories():
 
 # Отримання підкатегорій
 def get_subcategories(category_id):
+
     return Category.query.filter_by(
         parent_id=category_id
     ).order_by(Category.name).all()
@@ -105,12 +107,6 @@ def get_catalog_products(
             Product.category_id == subcategory_id
         )
 
-    # Пошук за назвою
-    if search:
-        query = query.filter(
-            Product.name.ilike(f"%{search}%")
-        )
-
     # Фільтрація за ціною
     if min_price is not None:
         query = query.filter(
@@ -139,5 +135,31 @@ def get_catalog_products(
     else:
         query = query.order_by(Product.id)
 
-    return query.all()
+    products = query.all()
 
+    # Пошук за назвою, описом та характеристиками
+    # Без урахування регістру українських та англійських літер
+    if search and search.strip():
+
+        search_words = search.strip().casefold().split()
+
+        filtered_products = []
+
+        for product in products:
+
+            searchable_text = " ".join([
+                product.name or "",
+                product.description or "",
+                product.features or "",
+                str(product.attributes or {})
+            ]).casefold()
+
+            if all(
+                word in searchable_text
+                for word in search_words
+            ):
+                filtered_products.append(product)
+
+        products = filtered_products
+
+    return products

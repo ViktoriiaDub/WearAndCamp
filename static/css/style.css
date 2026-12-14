@@ -41,9 +41,7 @@ button {
 }
 
 
-/* =========================================
-   2. НАВІГАЦІЙНЕ МЕНЮ
-   ========================================= */
+/* НАВІГАЦІЙНЕ МЕНЮ  */
 
 .site-header {
     position: fixed;
@@ -52,7 +50,7 @@ button {
     width: 100%;
     z-index: 1000;
 
-    background-color: transparent;
+    background-color: var(--deep-forest);
     color: var(--cotton-white);
 
     transition: background-color 0.35s ease,
@@ -93,9 +91,7 @@ button {
 }
 
 
-/* =========================================
-   3. ЛОГОТИП
-   ========================================= */
+/*  ЛОГОТИП  */
 
 .brand-logo {
     display: flex;
@@ -120,9 +116,7 @@ button {
 }
 
 
-/* =========================================
-   4. ІКОНКИ НАВІГАЦІЇ
-   ========================================= */
+/* ІКОНКИ НАВІГАЦІЇ */
 
 .nav-icons {
     display: flex;
@@ -150,9 +144,7 @@ button {
 }
 
 
-/* =========================================
-   5. ПОВНОЕКРАННИЙ БАНЕР
-   ========================================= */
+/*  ПОВНОЕКРАННИЙ БАНЕР  */
 
 .hero-carousel {
     width: 100%;
@@ -222,9 +214,7 @@ button {
 }
 
 
-/* =========================================
-   6. КНОПКА ПЕРЕХОДУ ДО КАТАЛОГУ
-   ========================================= */
+/*  КНОПКА ПЕРЕХОДУ ДО КАТАЛОГУ  */
 
 .hero-button {
     display: inline-block;
@@ -248,9 +238,7 @@ button {
 }
 
 
-/* =========================================
-   7. КЕРУВАННЯ СЛАЙДЕРОМ
-   ========================================= */
+/* КЕРУВАННЯ СЛАЙДЕРОМ  */
 
 .hero-carousel .carousel-control-prev,
 .hero-carousel .carousel-control-next {
@@ -293,9 +281,7 @@ button {
 }
 
 
-/* =========================================
-   8. БЛОК КАТЕГОРІЙ
-   ========================================= */
+/*  БЛОК КАТЕГОРІЙ  */
 
 .categories-section {
     background-color: var(--warm-cream);
@@ -352,9 +338,7 @@ button {
 }
 
 
-/* =========================================
-   9. СЕКЦІЇ КАТАЛОГУ
-   ========================================= */
+/*  СЕКЦІЇ КАТАЛОГУ */
 
 .catalog-section {
     max-width: 1600px;
@@ -374,9 +358,7 @@ button {
 }
 
 
-/* =========================================
-   10. ІНФОРМАЦІЯ ПРО МАГАЗИН
-   ========================================= */
+/* ІНФОРМАЦІЯ ПРО МАГАЗИН */
 
 .about-section {
     background-color: var(--warm-cream);
@@ -400,9 +382,7 @@ button {
 }
 
 
-/* =========================================
-   11. ПІДВАЛ САЙТУ
-   ========================================= */
+/*  ПІДВАЛ САЙТУ */
 
 .site-footer {
     background-color: var(--deep-forest);
@@ -449,9 +429,7 @@ button {
 }
 
 
-/* =========================================
-   12. АДАПТИВНІСТЬ ДЛЯ ПЛАНШЕТІВ
-   ========================================= */
+/*  АДАПТИВНІСТЬ ДЛЯ ПЛАНШЕТІВ */
 
 @media (max-width: 1100px) {
 
@@ -478,9 +456,7 @@ button {
 }
 
 
-/* =========================================
-   13. АДАПТИВНІСТЬ ДЛЯ СМАРТФОНІВ
-   ========================================= */
+/*  АДАПТИВНІСТЬ ДЛЯ СМАРТФОНІВ */
 
 @media (max-width: 768px) {
 
@@ -617,9 +593,7 @@ button {
     }
 }
 
-/* =========================================
-   14. ОФОРМЛЕННЯ КАТАЛОГУ
-   ========================================= */
+/* ОФОРМЛЕННЯ КАТАЛОГУ */
 
 .section-heading {
     margin-bottom: 25px;
@@ -685,7 +659,7 @@ button {
 
 .product-image-wrapper {
     aspect-ratio: 1 / 1;
-    background-color: #E5DCC8;
+    background-color: #FFFFFF;
     overflow: hidden;
 }
 
@@ -881,9 +855,7 @@ button {
     }
 }
 
-/* =========================================
-   СТОРІНКА ОКРЕМОГО ТОВАРУ
-   ========================================= */
+/* СТОРІНКА ОКРЕМОГО ТОВАРУ */
 
 .product-detail-section {
     padding: 130px 7% 70px;
@@ -1030,9 +1002,7 @@ button {
     z-index: 2;
 }
 
-/* =========================================
-   ПОВНИЙ КАТАЛОГ ТОВАРІВ
-   ========================================= */
+/*  ПОВНИЙ КАТАЛОГ ТОВАРІВ */
 
 .full-catalog {
     padding: 130px 5% 70px;
@@ -1176,9 +1146,7 @@ button {
     color: var(--cotton-white);
 }
 
-/* =========================================
-   РЕЄСТРАЦІЯ ТА АВТОРИЗАЦІЯ
-   ========================================= */
+/* РЕЄСТРАЦІЯ ТА АВТОРИЗАЦІЯ */
 
 .auth-section {
     min-height: 100vh;
@@ -1271,9 +1239,7 @@ button {
 }
 
 
-/* =========================================
-   ОСОБИСТИЙ КАБІНЕТ
-   ========================================= */
+/* ОСОБИСТИЙ КАБІНЕТ */
 
 .profile-section {
     min-height: 80vh;
@@ -1343,9 +1309,7 @@ button {
 }
 
 
-/* =========================================
-   СИСТЕМНІ ПОВІДОМЛЕННЯ
-   ========================================= */
+/* СИСТЕМНІ ПОВІДОМЛЕННЯ */
 
 .flash-container {
     position: fixed;
@@ -1404,9 +1368,7 @@ button {
     }
 }
 
-/* =========================================
-   АДМІНІСТРАТИВНА ПАНЕЛЬ
-   ========================================= */
+/* АДМІНІСТРАТИВНА ПАНЕЛЬ */
 
 .admin-section {
     min-height: 80vh;
@@ -1495,9 +1457,7 @@ button {
     }
 }
 
-/* =========================================
-   УПРАВЛІННЯ КОРИСТУВАЧАМИ
-   ========================================= */
+/* УПРАВЛІННЯ КОРИСТУВАЧАМИ */
 
 .admin-table-wrapper {
     overflow-x: auto;
@@ -1593,9 +1553,7 @@ button {
     }
 }
 
-/* =========================================
-   УПРАВЛІННЯ ТОВАРАМИ
-   ========================================= */
+/*УПРАВЛІННЯ ТОВАРАМИ */
 
 .admin-toolbar {
     display: flex;
@@ -1725,9 +1683,7 @@ button {
         align-items: stretch;
     }
 }
-/* ==============================
-   КОШИК ПОКУПЦЯ
-   ============================== */
+/*  КОШИК ПОКУПЦЯ */
 
 .cart-section {
     max-width: 1500px;
@@ -2042,9 +1998,7 @@ button {
     text-align: center;
 }
 
-/* ========================================
-   Історія замовлень
-======================================== */
+/* Історія замовлень */
 
 .orders-section {
     margin-top: 45px;
@@ -2241,9 +2195,7 @@ button {
     }
 }
 
-/* ========================================
-   Рекомендаційна система
-======================================== */
+/*  Рекомендаційна система */
 
 .recommendations-section {
     margin-top: 70px;
@@ -2318,9 +2270,7 @@ button {
     }
 }
 
-/* =========================================
-   Налаштування облікового запису
-   ========================================= */
+/* Налаштування облікового запису */
 
 .profile-actions {
     display: flex;
@@ -2524,3 +2474,331 @@ button {
 
 
 
+
+/*  ФІНАЛЬНЕ ОФОРМЛЕННЯ ТА АДАПТИВНІСТЬ */
+
+/* Прозоре меню тільки на головній сторінці */
+body:has(#heroCarousel) .site-header:not(.scrolled) {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* Обмеження ширини на великих екранах і при масштабуванні */
+.full-catalog,
+.product-detail-section,
+.catalog-section {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.catalog-layout {
+    grid-template-columns: 15.625rem minmax(0, 1fr);
+    gap: 1.75rem;
+}
+
+.catalog-results, .product-card, .product-detail-grid > * {
+    min-width: 0;
+}
+
+.product-grid, .recommendations-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.catalog-results .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Єдине оформлення карток та панелі фільтрів */
+.product-card, .catalog-filters {
+    background: linear-gradient(145deg, #f7eddb, var(--warm-cream));
+    border: 1px solid rgba(76, 57, 38, 0.12);
+    border-radius: 0.875rem;
+    box-shadow: 0 3px 12px rgba(25, 39, 21, 0.05);
+}
+
+.product-image-wrapper,
+.recommendations-grid .product-card > .product-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    background: #fff;
+    overflow: hidden;
+}
+
+.product-image-wrapper > img,
+.recommendations-grid .product-image > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.recommendations-grid .product-card:hover > .product-image {
+    transform: none;
+}
+.recommendations-grid .product-card:hover > .product-image > img {
+    transform: scale(1.06);
+}
+
+.product-info { overflow-wrap: anywhere; }
+.product-bottom { flex-wrap: wrap; margin-top: auto; }
+.product-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+}
+.product-detail-image {
+    background: #fff;
+    border-radius: 0.875rem;
+    border: 1px solid rgba(76, 57, 38, 0.12);
+}
+.product-detail-image img { display: block; }
+
+.catalog-filters input:not([type="checkbox"]),
+.catalog-filters select {
+    background: #faf6ed;
+    border-radius: 0.5rem;
+    min-height: 2.75rem;
+}
+.price-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.filter-button, .add-to-cart, .detail-cart-button,
+.view-all-button, .hero-button { border-radius: 0.5rem; }
+.filter-button:hover { background: #30442a; }
+.back-link:hover, .reset-filters:hover { text-decoration: underline; }
+.catalog-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--earth-brown);
+}
+.catalog-breadcrumbs a:hover { text-decoration: underline; }
+
+@media (max-width: 1100px) {
+    .product-grid, .recommendations-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .catalog-results .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 768px) {
+    html { scroll-padding-top: 9rem; }
+    .full-catalog, .product-detail-section, .auth-section,
+    .profile-section, .admin-section, .cart-section,
+    .account-settings-section { padding-top: 9rem; }
+    .flash-container { top: 8rem; }
+    .catalog-layout, .product-detail-grid { grid-template-columns: minmax(0, 1fr); }
+    .product-grid, .recommendations-grid, .catalog-results .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+    .catalog-filters { padding: 1rem; }
+}
+@media (max-width: 360px) {
+    .product-grid, .recommendations-grid, .catalog-results .product-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .main-nav { gap: 8px; }
+    .brand-logo span { font-size: 16px; }
+    .nav-icons { gap: 6px; }
+    .nav-links { gap: 10px; }
+}
+/* ========================================
+   НАВІГАЦІЯ КАТАЛОГУ
+   ======================================== */
+
+.catalog-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 0.875rem;
+    color: #4C3926;
+}
+
+.catalog-breadcrumbs a {
+    color: #4C3926;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.catalog-breadcrumbs a:hover {
+    color: #192715;
+    text-decoration: underline;
+}
+
+.catalog-breadcrumbs i {
+    font-size: 0.65rem;
+    opacity: 0.6;
+}
+
+.catalog-breadcrumbs span {
+    color: #192715;
+    font-weight: 600;
+}
+
+.catalog-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(76, 57, 38, 0.2);
+    border-radius: 10px;
+    color: #4C3926;
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.catalog-back-link:hover {
+    background-color: #192715;
+    color: #F1ECD8;
+}
+
+/* Навігація на мобільних пристроях */
+@media (max-width: 576px) {
+
+    .catalog-breadcrumbs {
+        gap: 6px;
+        font-size: 0.75rem;
+    }
+
+    .catalog-back-link {
+        padding: 8px 12px;
+        margin-bottom: 20px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Центрування іконок та окремий пошук каталогу */
+.add-to-cart, .carousel-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+}
+.add-to-cart .bi, .carousel-toggle .bi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+.add-to-cart .bi::before, .carousel-toggle .bi::before {
+    display: block;
+    vertical-align: 0;
+    line-height: 1;
+}
+.catalog-search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+.catalog-search-bar input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid rgba(76, 57, 38, 0.25);
+    border-radius: 8px;
+    background: #faf6ed;
+    color: var(--deep-forest);
+    font-size: 16px;
+}
+.catalog-search-bar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--deep-forest);
+    color: var(--cotton-white);
+}
+.catalog-search-bar button:hover { background: #30442a; }
+@media (max-width: 768px) {
+    .catalog-filters select {
+        appearance: none;
+        -webkit-appearance: none;
+        min-height: 44px;
+        padding: 10px 30px 10px 12px;
+        font-size: 16px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23192715' stroke-width='1.5'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+    }
+}
+/* Сторінки помилок 403 та 404 */
+
+.error-page {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 60px;
+}
+
+.error-card {
+    width: 100%;
+    max-width: 580px;
+    padding: 40px 25px;
+    text-align: center;
+    background: #f1ecd8;
+    border-radius: 20px;
+    color: #192715;
+    box-shadow: 0 8px 30px rgba(25, 39, 21, 0.10);
+}
+
+.error-icon {
+    font-size: 42px;
+}
+
+.error-code {
+    font-size: clamp(64px, 15vw, 110px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.error-card h1 {
+    font-size: 26px;
+    margin: 15px 0;
+}
+
+.error-card p {
+    color: #4c3926;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.error-button {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #192715;
+    color: #f1ecd8;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.error-button:hover {
+    background: #4c3926;
+    color: #f1ecd8;
+}
+
+.error-catalog-link {
+    display: block;
+    margin-top: 16px;
+    color: #192715;
+    text-decoration: underline;
+}

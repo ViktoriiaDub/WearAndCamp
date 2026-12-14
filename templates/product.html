@@ -7,9 +7,35 @@
 
 <section class="product-detail-section">
 
+    <!-- Навігаційний ланцюжок -->
+    <nav class="catalog-breadcrumbs"
+         aria-label="Навігаційний ланцюжок">
+
+        <a href="{{ url_for('catalog.index') }}">
+            Головна
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <a href="{{ url_for('catalog.catalog_page') }}">
+            Каталог
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span aria-current="page">
+            {{ product.name }}
+        </span>
+
+    </nav>
+
+    <!-- Повернення до каталогу -->
     <a href="{{ url_for('catalog.catalog_page') }}"
-       class="back-link">
-        ← Повернутися до каталогу
+       class="catalog-back-link">
+
+        <i class="bi bi-arrow-left"></i>
+        Повернутися до каталогу
+
     </a>
 
     <div class="product-detail-grid">
@@ -71,71 +97,73 @@
             <!-- Характеристики товару -->
             {% if product.attributes %}
 
-            <div class="detail-attributes">
+                <div class="detail-attributes">
 
-                <h2>Характеристики</h2>
+                    <h2>Характеристики</h2>
 
-                {% set labels = {
-                    'capacity': 'Місткість',
-                    'season': 'Сезон',
-                    'waterproof': 'Водостійкість',
-                    'weight': 'Вага',
-                    'volume': "Об’єм",
-                    'material': 'Матеріал',
-                    'size': 'Розмір',
-                    'sizes': 'Розміри',
-                    'temperature': 'Температура',
-                    'comfort_temperature': 'Температура комфорту',
-                    'max_load': 'Максимальне навантаження',
-                    'brightness': 'Яскравість',
-                    'power': 'Живлення'
-                } %}
+                    {% set labels = {
+                        'capacity': 'Місткість',
+                        'season': 'Сезон',
+                        'waterproof': 'Водостійкість',
+                        'weight': 'Вага',
+                        'volume': "Об’єм",
+                        'material': 'Матеріал',
+                        'size': 'Розмір',
+                        'sizes': 'Розміри',
+                        'temperature': 'Температура',
+                        'comfort_temperature': 'Температура комфорту',
+                        'max_load': 'Максимальне навантаження',
+                        'brightness': 'Яскравість',
+                        'power': 'Живлення'
+                    } %}
 
-                {% for key, value in product.attributes.items() %}
+                    {% for key, value in product.attributes.items() %}
 
-                    <div class="attribute-row">
+                        <div class="attribute-row">
 
-                        <span>{{ labels.get(key, key) }}</span>
+                            <span>
+                                {{ labels.get(key, key) }}
+                            </span>
 
-                        <strong>
+                            <strong>
 
-                            {% if value is sameas true %}
+                                {% if value is sameas true %}
 
-                                Так
+                                    Так
 
-                            {% elif value is sameas false %}
+                                {% elif value is sameas false %}
 
-                                Ні
+                                    Ні
 
-                            {% elif key == 'capacity' and value is number %}
+                                {% elif key == 'capacity' and value is number %}
 
-                                {{ value }} ос.
+                                    {{ value }} ос.
 
-                            {% elif key == 'volume' and value is number %}
+                                {% elif key == 'volume' and value is number %}
 
-                                {{ value }} л
+                                    {{ value }} л
 
-                            {% elif key == 'waterproof' and value is number %}
+                                {% elif key == 'waterproof' and value is number %}
 
-                                {{ value }} мм
+                                    {{ value }} мм
 
-                            {% elif value is iterable and value is not string and value is not mapping %}
+                                {% elif value is iterable and value is not string and value is not mapping %}
 
-                                {{ value | join(', ') }}
+                                    {{ value | join(', ') }}
 
-                            {% else %}
+                                {% else %}
 
-                                {{ value }}
+                                    {{ value }}
 
-                            {% endif %}
+                                {% endif %}
 
-                        </strong>
+                            </strong>
 
-                    </div>
+                        </div>
 
-                {% endfor %}
+                    {% endfor %}
 
-            </div>
+                </div>
 
             {% endif %}
 
@@ -162,24 +190,30 @@
 
                         <article class="product-card">
 
-                            <div class="product-image">
+                            <!-- Зображення рекомендованого товару -->
+                            <div class="product-image-wrapper">
 
                                 {% if product_image_exists(product.image) %}
 
                                     <img src="{{ url_for('static', filename=product.image) }}"
-                                         alt="{{ product.name }}">
+                                         class="product-image"
+                                         alt="{{ product.name }}"
+                                         loading="lazy">
 
                                 {% else %}
 
                                     <div class="product-placeholder">
+
                                         <i data-lucide="package"></i>
                                         <span>Фото товару</span>
+
                                     </div>
 
                                 {% endif %}
 
                             </div>
 
+                            <!-- Інформація про рекомендований товар -->
                             <div class="product-info">
 
                                 <h3>
@@ -192,6 +226,10 @@
                                     </a>
 
                                 </h3>
+
+                                <p class="product-description">
+                                    {{ product.description }}
+                                </p>
 
                                 {% if product.stock > 0 %}
 
@@ -207,6 +245,7 @@
 
                                 {% endif %}
 
+                                <!-- Ціна та кошик -->
                                 <div class="product-bottom">
 
                                     <span class="product-price">

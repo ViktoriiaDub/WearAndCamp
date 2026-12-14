@@ -1,0 +1,74 @@
+
+============================================================
+PRODUCT: Naturehike2
+============================================================
+
+BASELINE TF-IDF
+1. Alpine Pro 2 | Attributes: 0.5333
+2. Kadva 2 | Attributes: 0.8889
+3. Solo Trek 1 | Attributes: 0.7222
+4. Family Comfort 6 | Attributes: 0.7778
+Mean attribute similarity: 0.7306
+Same subcategory: 50.00%
+
+COMBINED ALGORITHM
+1. Solo Trek 1 | Attributes: 0.7222
+2. Alpine Pro 2 | Attributes: 0.5333
+3. Kadva 2 | Attributes: 0.8889
+4. Family Comfort 6 | Attributes: 0.7778
+Mean attribute similarity: 0.7306
+Same subcategory: 50.00%
+
+============================================================
+PRODUCT: Summer Sleep
+============================================================
+
+BASELINE TF-IDF
+1. Naturehike | Attributes: 0.8333
+2. Trek Comfort | Attributes: 0.1667
+3. Forest Sleep | Attributes: 0.1000
+4. Ultra Trek | Attributes: 0.1667
+Mean attribute similarity: 0.3167
+Same subcategory: 25.00%
+
+COMBINED ALGORITHM
+1. Naturehike | Attributes: 0.8333
+2. Trek Comfort | Attributes: 0.1667
+3. Ultra Trek | Attributes: 0.1667
+4. Forest Sleep | Attributes: 0.1000
+Mean attribute similarity: 0.3167
+Same subcategory: 25.00%
+
+============================================================
+PRODUCT: Gregory 20
+============================================================
+
+BASELINE TF-IDF
+1. Gregory 18 | Attributes: 0.9500
+2. Gregory 25 | Attributes: 0.9000
+3. Tramp 30 | Attributes: 0.8333
+4. Expedition 70 | Attributes: 0.6429
+Mean attribute similarity: 0.8315
+Same subcategory: 25.00%
+
+COMBINED ALGORITHM
+1. Gregory 18 | Attributes: 0.9500
+2. Gregory 25 | Attributes: 0.9000
+3. Tramp 30 | Attributes: 0.8333
+4. Expedition 70 | Attributes: 0.6429
+Mean attribute similarity: 0.8315
+Same subcategory: 25.00%
+
+============================================================
+SUMMARY OF EXPERIMENT
+============================================================
+Products evaluated: 56
+Changed rankings: 32
+
+MEAN ATTRIBUTE SIMILARITY
+Baseline: 0.5264
+Combined: 0.5470
+
+SAME SUBCATEGORY RATE
+Baseline: 41.07%
+Combined: 39.73%

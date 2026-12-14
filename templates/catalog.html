@@ -7,7 +7,103 @@
 
 <section class="full-catalog">
 
-    <h1 class="catalog-title">Каталог товарів</h1>
+    <!-- Визначення вибраної категорії та підкатегорії -->
+    {% set selected_category = categories
+        | selectattr('id', 'equalto', category_id)
+        | first | default(none) %}
+
+    {% set selected_subcategory = subcategories
+        | selectattr('id', 'equalto', subcategory_id)
+        | first | default(none) %}
+
+    <!-- Навігаційний ланцюжок -->
+    <nav class="catalog-breadcrumbs"
+         aria-label="Навігаційний ланцюжок">
+
+        <a href="{{ url_for('catalog.index') }}">
+            Головна
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        {% if selected_category %}
+
+            <a href="{{ url_for('catalog.catalog_page') }}">
+                Каталог
+            </a>
+
+            <i class="bi bi-chevron-right"></i>
+
+            {% if selected_subcategory %}
+
+                <a href="{{ url_for(
+                    'catalog.catalog_page',
+                    category=selected_category.id
+                ) }}">
+                    {{ selected_category.name }}
+                </a>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <span aria-current="page">
+                    {{ selected_subcategory.name }}
+                </span>
+
+            {% else %}
+
+                <span aria-current="page">
+                    {{ selected_category.name }}
+                </span>
+
+            {% endif %}
+
+        {% else %}
+
+            <span aria-current="page">Каталог</span>
+
+        {% endif %}
+
+    </nav>
+
+    <!-- Динамічний заголовок -->
+    <h1 class="catalog-title">
+
+        {% if selected_category and selected_subcategory %}
+
+            {{ selected_category.name }} –
+            {{ selected_subcategory.name }}
+
+        {% elif selected_category %}
+
+            {{ selected_category.name }}
+
+        {% else %}
+
+            Каталог товарів
+
+        {% endif %}
+
+    </h1>
+
+    <!-- Повернення на головну сторінку -->
+    <a href="{{ url_for('catalog.index') }}{% if selected_category %}#category-{{ selected_category.id }}{% endif %}"
+       class="catalog-back-link">
+
+        <i class="bi bi-arrow-left"></i>
+        Повернутися на головну
+
+    </a>
+
+    <!-- Пошук використовує ту саму форму, що й фільтри -->
+    <div class="catalog-search-bar">
+        <input type="search" id="catalog-search" name="search"
+               form="catalog-filter-form" aria-label="Пошук товарів"
+               placeholder="Назва товару" value="{{ search }}">
+        <button type="submit" form="catalog-filter-form">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            Знайти
+        </button>
+    </div>
 
     <div class="catalog-layout">
 
@@ -16,19 +112,13 @@
 
             <h2>Фільтри</h2>
 
-            <form method="GET"
+            <form id="catalog-filter-form" method="GET"
                   action="{{ url_for('catalog.catalog_page') }}">
 
-                <label>Пошук</label>
-
-                <input type="search"
-                       name="search"
-                       placeholder="Назва товару"
-                       value="{{ search }}">
-
-                <label>Категорія</label>
+                <label for="catalog-category">Категорія</label>
 
                 <select name="category"
+                        id="catalog-category"
                         onchange="this.form.elements['subcategory'].value=''; this.form.submit()">
 
                     <option value="">Усі категорії</option>
@@ -48,9 +138,12 @@
 
                 </select>
 
-                <label>Підкатегорія</label>
+                <label for="catalog-subcategory">
+                    Підкатегорія
+                </label>
 
-                <select name="subcategory">
+                <select name="subcategory"
+                        id="catalog-subcategory">
 
                     <option value="">Усі підкатегорії</option>
 
@@ -77,12 +170,14 @@
                            name="min_price"
                            min="0"
                            placeholder="Від"
+                           aria-label="Мінімальна ціна"
                            value="{{ min_price if min_price is not none else '' }}">
 
                     <input type="number"
                            name="max_price"
                            min="0"
                            placeholder="До"
+                           aria-label="Максимальна ціна"
                            value="{{ max_price if max_price is not none else '' }}">
 
                 </div>
@@ -98,11 +193,13 @@
 
                 </label>
 
-                <label>Сортування</label>
+                <label for="catalog-sort">Сортування</label>
 
-                <select name="sort">
+                <select name="sort" id="catalog-sort">
 
-                    <option value="">За замовчуванням</option>
+                    <option value="">
+                        За замовчуванням
+                    </option>
 
                     <option value="price_asc"
                         {% if sort == 'price_asc' %}selected{% endif %}>
