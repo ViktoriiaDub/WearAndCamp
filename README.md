@@ -98,14 +98,40 @@ https://viktoriiadub.pythonanywhere.com/
     ├── static/
     ├── templates/
     └── tests/
+
+
+## Призначення основних файлів та модулів
+
+| Файл / модуль | Призначення |
+|---|---|
+| app.py | Ініціалізація та запуск веб-застосунку |
+| models.py | Моделі таблиць бази даних |
+| seed.py | Початкове заповнення бази даних |
+| create_admin.py | Створення облікового запису адміністратора |
+| update_products.py | Оновлення інформації про товари |
+| data/products.json | Початкові дані товарів |
+| routes/ | Обробка HTTP-запитів |
+| services/catalog_service.py | Пошук, фільтрація та отримання товарів |
+| services/auth_service.py | Управління обліковими записами |
+| services/admin_service.py | Адміністративні операції |
+| services/recommendation_service.py | Формування рекомендацій товарів |
+| compare_recommendations.py | Порівняння рекомендаційних алгоритмів |
+| experiment_results.txt | Результати порівняльного експерименту |
+| templates/ | HTML-шаблони сторінок |
+| static/ | Стилі, скрипти, зображення та ресурси PWA |
+| tests/test_app.py | Автоматизовані тести |
+| requirements.txt | Залежності проєкту |
+
 ## Встановлення веб-застосунку та запуск
  Для запуску необхідна версія 3.13 Python
   У командному рядку:
-  1. python -m venv .venv (створення віртуального середовища)
-  2.  .venv\Scripts\activate.bat (активація віртуального середовища на Windows)
-  3. python -m pip install -r requirements.txt (встановлення залежностей необхідних для роботи)
-  4.   python seed.py (необхідно для заповнення бази даних при першому запуску)
-  5. set HTTPS_MODE=0
+  1. git clone https://github.com/ViktoriiaDub/WearAndCamp.git
+       cd WearAndCamp (клонування репозиторію)
+  2. python -m venv .venv (створення віртуального середовища)
+  3.  .venv\Scripts\activate.bat (активація віртуального середовища на Windows)
+  4. python -m pip install -r requirements.txt (встановлення залежностей необхідних для роботи)
+  5.   python seed.py (необхідно для заповнення бази даних при першому запуску)
+  6. set HTTPS_MODE=0
        python app.py (запуск застосунку)
     Локальна адреса: http://127.0.0.1:5000/
 
@@ -120,3 +146,52 @@ https://viktoriiadub.pythonanywhere.com/
 
 ## Обмеження
 Застосунок розроблений у межах курсової роботи. Доставка та реальні платежі не інтегровані. Використання реальної пошти не виконано
+
+
+## Використані джерела
+
+- Python- https://docs.python.org/3/
+- Flask- https://flask.palletsprojects.com/
+- Flask-SQLAlchemy- https://flask-sqlalchemy.palletsprojects.com/
+- Flask-Login- https://flask-login.readthedocs.io/
+- Flask-WTF- https://flask-wtf.readthedocs.io/
+- SQLite- https://www.sqlite.org/docs.html
+- scikit-learn- https://scikit-learn.org/
+- Bootstrap- https://getbootstrap.com/
+- MDN Web Docs- https://developer.mozilla.org/
+- PythonAnywhere- https://help.pythonanywhere.com/
+
+## Автор
+
+- ПІБ: Дуб Вікторія
+- Група: Феі-32
+- Спеціальність: F3 Комп'ютерні науки
+- Керівник: Мисюк Роман Володимирович, доктор філософії (PhD), доцент
+- Дата виконання: 14.12.2026
+
+
+## Скриншоти
+
+### Головна сторінка
+![Головна сторінка](screenshots/homepage.png)
+
+### Каталог товарів
+![Каталог](screenshots/catalog.png)
+
+### Сторінка товару
+![Сторінка товару](screenshots/product.png)
+
+### Персоналізовані рекомендації
+![Рекомендації](screenshots/recommendations.png)
+
+### Кошик
+![Кошик](screenshots/cart.webp)
+
+### Панель адміністратора
+![Панель адміністратора](screenshots/admin.png)
+
+### PWA на Android
+![Android](screenshots/pwa_android.jpg)
+
+### PWA на iOS
+![iOS](screenshots/pwa_ios.jpg)
